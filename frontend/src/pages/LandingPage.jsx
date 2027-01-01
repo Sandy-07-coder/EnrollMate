@@ -111,54 +111,80 @@ const LandingPage = () => {
       </nav>
 
       {/* ─── HERO ─── */}
-      <section className="pt-20 sm:pt-28 pb-20 sm:pb-24">
+      <section className="pt-16 sm:pt-24 pb-20 sm:pb-24">
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={sectionAnim}
-            className="max-w-3xl"
-          >
-            {/* Overline */}
-            <p className="text-[13px] font-medium text-[var(--text-mid)] tracking-wide mb-6">
-              Open source · Built for students
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-12 lg:gap-10 items-center">
+            {/* Left — Copy & CTAs */}
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={sectionAnim}
+            >
+              {/* Overline */}
+              <p className="text-[13px] font-medium text-[var(--text-mid)] tracking-wide mb-5">
+                Open source · Built for students
+              </p>
 
-            {/* Headline — massive, tight, monochrome */}
-            <h1 className="font-display text-[clamp(40px,7vw,72px)] font-bold text-[var(--text-charcoal)] leading-[1.05] tracking-[-0.03em] mb-6">
-              Plan your
-              <br />
-              perfect semester.
-            </h1>
+              {/* Headline */}
+              <h1 className="font-display text-[clamp(38px,4.5vw,58px)] font-bold text-[var(--text-charcoal)] leading-[1.06] tracking-[-0.03em] mb-6">
+                Plan your
+                <br />
+                perfect semester.
+              </h1>
 
-            {/* Subtitle */}
-            <p className="text-lg sm:text-xl text-[var(--text-mid)] leading-relaxed max-w-xl mb-10">
-              Pick courses, detect conflicts, and build your timetable
-               - all in one clean interface.
-            </p>
+              {/* Subtitle */}
+              <p className="text-base sm:text-lg text-[var(--text-mid)] leading-relaxed max-w-md mb-9">
+                Pick courses, detect conflicts, and build your timetable
+                {" "}- all in one clean interface.
+              </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                onClick={goToHomePage}
-                className="btn-brand group inline-flex items-center gap-2.5 h-12 px-7 text-[15px] font-semibold rounded-lg"
+              {/* CTAs */}
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  onClick={goToHomePage}
+                  className="btn-brand group inline-flex items-center gap-2.5 h-12 px-7 text-[15px] font-semibold rounded-lg"
+                >
+                  Get Started
+                  <FaArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </button>
+
+                <button
+                  onClick={() => setIsPasteModalOpen(true)}
+                  className="inline-flex items-center gap-2 h-12 px-6 bg-[var(--bg-white)] text-[var(--text-charcoal)] text-[15px] font-medium rounded-lg transition-all"
+                  style={{
+                    boxShadow: "var(--shadow-card)",
+                  }}
+                >
+                  <FaPaste className="w-3.5 h-3.5 text-[var(--text-mid)]" />
+                  Paste Course Data
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Right — Timetable Preview */}
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full"
+            >
+              <div
+                className="rounded-2xl bg-[var(--bg-white)] p-2 sm:p-2.5 transition-transform duration-300 hover:-translate-y-0.5"
+                style={{ boxShadow: "var(--shadow-modal)" }}
               >
-                Get Started
-                <FaArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-              </button>
-
-              <button
-                onClick={() => setIsPasteModalOpen(true)}
-                className="inline-flex items-center gap-2 h-12 px-6 bg-[var(--bg-white)] text-[var(--text-charcoal)] text-[15px] font-medium rounded-lg transition-all"
-                style={{
-                  boxShadow: "var(--shadow-card)",
-                }}
-              >
-                <FaPaste className="w-3.5 h-3.5 text-[var(--text-mid)]" />
-                Paste Course Data
-              </button>
-            </div>
-          </motion.div>
+                <div className="rounded-xl overflow-hidden bg-white">
+                  <img
+                    src="/timetable-preview.png"
+                    alt="EnrollMate weekly timetable preview showing four color-coded courses without conflicts"
+                    width={898}
+                    height={505}
+                    loading="eager"
+                    className="w-full h-auto block"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
