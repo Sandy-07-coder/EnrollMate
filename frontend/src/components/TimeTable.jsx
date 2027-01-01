@@ -2,8 +2,9 @@ import React from "react";
 import { useCourseStore } from "../store/courseStore";
 import { doSlotsOverlap, getSlotDuration } from "../utils/timeSlots";
 
-const TimeTable = () => {
-  const { selectedCourses } = useCourseStore();
+const TimeTable = ({ courses: coursesOverride = null, subtitle = null }) => {
+  const { selectedCourses: storeCourses } = useCourseStore();
+  const selectedCourses = coursesOverride ?? storeCourses;
   const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const TIME_SLOTS = ["8-10", "10-12", "1-3", "3-5"];
   const DAY_SHORT = { Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat" };
@@ -72,9 +73,9 @@ const TimeTable = () => {
             Schedule
           </h2>
           <p className="text-[12px] text-[var(--text-subtle)] mt-0.5">
-            {selectedCourses.length > 0
+            {subtitle ?? (selectedCourses.length > 0
               ? `${selectedCourses.length} course${selectedCourses.length > 1 ? 's' : ''} on your timetable`
-              : 'Search and add courses to see them here'}
+              : 'Search and add courses to see them here')}
           </p>
         </div>
         {selectedCourses.length > 0 && (

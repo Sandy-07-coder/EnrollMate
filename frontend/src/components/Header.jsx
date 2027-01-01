@@ -6,7 +6,7 @@ import { showDuplicateToast } from "../utils/toasts/duplicate.toast";
 import { showSameSubjectToast } from "../utils/toasts/sameSubject.toast";
 import { showSuccessToast } from "../utils/toasts/success.toast";
 import hasConflict from "../utils/hasConflict";
-import { Search, X, SlidersHorizontal, Check, AlertCircle, Sun, Moon, RefreshCw } from "lucide-react";
+import { Search, X, SlidersHorizontal, Check, AlertCircle, Sun, Moon, RefreshCw, ArrowLeft } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useThemeStore } from "../store/themeStore";
 
@@ -30,6 +30,8 @@ const Header = ({
     addSelectedCourses,
     removeSearchedCourses,
     selectedCourses,
+    mode,
+    setMode,
   } = useCourseStore();
 
   const handleSearch = (query) => {
@@ -87,9 +89,9 @@ const Header = ({
               {result.courseName}
             </h4>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="text-xs text-[#898989]">{result.staff}</span>
-              <span className="text-[#e0e0e0]">·</span>
-              <span className="text-[11px] text-[#b0b0b0] font-mono">{result.uniqueId}</span>
+              <span className="text-xs text-[var(--text-mid)]">{result.staff}</span>
+              <span className="text-[var(--text-subtle)] opacity-50">·</span>
+              <span className="text-[11px] text-[var(--text-subtle)] font-mono">{result.uniqueId}</span>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0 mt-0.5">
@@ -97,9 +99,9 @@ const Header = ({
               {result.credits} cr
             </span>
             {conflict ? (
-              <AlertCircle size={13} className="text-[#dc2626]" />
+              <AlertCircle size={13} className="text-[var(--color-danger)]" />
             ) : (
-              <Check size={13} strokeWidth={3} className="text-[#16a34a]" />
+              <Check size={13} strokeWidth={3} className="text-[var(--color-success)]" />
             )}
           </div>
         </div>
@@ -120,88 +122,86 @@ const Header = ({
           </span>
         </Link>
 
-        {/* Desktop Search */}
-        <div className="hidden md:flex flex-1 max-w-lg" ref={searchRef}>
-          <div className="relative w-full">
-            <div className="relative">
-              <input
-                ref={inputRef}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => { handleSearch(e.target.value); setIsSearchOpen(true); }}
-                onFocus={() => { setIsSearchOpen(true); if (searchQuery.trim()) handleSearch(searchQuery); }}
-                placeholder="Search courses..."
-                className="w-full h-9 px-3 pl-9 pr-8 bg-[var(--bg-subtle)] border-none rounded-lg text-[13px] text-[var(--text-charcoal)] placeholder-[var(--text-subtle)] transition-all duration-150 focus:outline-none focus:bg-[var(--bg-white)] focus:shadow-[0_0_0_1px_rgba(34,42,53,0.12),0_0_0_3px_rgba(36,36,36,0.06)] hover:bg-[var(--bg-off)]"
-              />
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-subtle)] w-3.5 h-3.5" />
-              {searchQuery && (
-                <button onClick={clearSearch} className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-subtle)] hover:text-[var(--text-mid)] p-0.5 transition-colors">
-                  <X size={14} />
-                </button>
+        {/* Desktop Search (Manual mode only) */}
+        {mode === "manual" && (
+          <div className="hidden md:flex flex-1 max-w-lg" ref={searchRef}>
+            <div className="relative w-full">
+              <div className="relative">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => { handleSearch(e.target.value); setIsSearchOpen(true); }}
+                  onFocus={() => { setIsSearchOpen(true); if (searchQuery.trim()) handleSearch(searchQuery); }}
+                  placeholder="Search courses..."
+                  className="w-full h-9 px-3 pl-9 pr-8 bg-[var(--bg-subtle)] border-none rounded-lg text-[13px] text-[var(--text-charcoal)] placeholder-[var(--text-subtle)] transition-all duration-150 focus:outline-none focus:bg-[var(--bg-white)] focus:shadow-[0_0_0_1px_var(--border-subtle),0_0_0_3px_rgba(36,36,36,0.06)] hover:bg-[var(--bg-off)]"
+                />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-subtle)] w-3.5 h-3.5" />
+                {searchQuery && (
+                  <button onClick={clearSearch} className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-subtle)] hover:text-[var(--text-mid)] p-0.5 transition-colors">
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              {/* Results Dropdown */}
+              {isSearchOpen && searchedCourses.length > 0 && (
+                <div
+                  className="absolute top-full left-0 right-0 mt-1.5 bg-[var(--bg-white)] rounded-xl max-h-[360px] overflow-y-auto animate-fade-in-down"
+                  style={{ boxShadow: "var(--shadow-modal)" }}
+                >
+                  <div className="py-1">
+                    {searchedCourses.map((result) => (
+                      <SearchResultItem key={result._id || result.uniqueId} result={result} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {isSearchOpen && searchQuery?.trim() !== "" && searchedCourses.length === 0 && (
+                <div
+                  className="absolute top-full left-0 right-0 mt-1.5 bg-[var(--bg-white)] rounded-xl animate-fade-in-down"
+                  style={{ boxShadow: "var(--shadow-modal)" }}
+                >
+                  <div className="px-4 py-8 text-center">
+                    <Search className="mx-auto text-[var(--text-subtle)] mb-2" size={28} />
+                    <p className="text-[14px] text-[var(--text-mid)] font-medium">No results for "{searchQuery}"</p>
+                    <p className="text-[12px] text-[var(--text-subtle)] mt-0.5">Try course name, code, or instructor</p>
+                  </div>
+                </div>
               )}
             </div>
-
-            {/* Results Dropdown */}
-            {isSearchOpen && searchedCourses.length > 0 && (
-              <div
-                className="absolute top-full left-0 right-0 mt-1.5 bg-[var(--bg-white)] rounded-xl max-h-[360px] overflow-y-auto animate-fade-in-down"
-                style={{ boxShadow: "var(--shadow-modal)" }}
-              >
-                <div className="py-1">
-                  {searchedCourses.map((result) => (
-                    <SearchResultItem key={result._id || result.id} result={result} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {isSearchOpen && searchQuery?.trim() !== "" && searchedCourses.length === 0 && (
-              <div
-                className="absolute top-full left-0 right-0 mt-1.5 bg-[var(--bg-white)] rounded-xl animate-fade-in-down"
-                style={{ boxShadow: "var(--shadow-modal)" }}
-              >
-                <div className="px-4 py-8 text-center">
-                  <Search className="mx-auto text-[var(--text-subtle)] mb-2" size={28} />
-                  <p className="text-[14px] text-[var(--text-mid)] font-medium">No results for "{searchQuery}"</p>
-                  <p className="text-[12px] text-[var(--text-subtle)] mt-0.5">Try course name, code, or instructor</p>
-                </div>
-              </div>
-            )}
           </div>
-        </div>
+        )}
 
-        <div className="flex items-center gap-1">
-          <div className="relative">
-            {/* Notification Badge pointing to button */}
-            <div 
-              className="absolute -top-9 -right-2 animate-bounce cursor-pointer z-50 origin-bottom" 
-              style={{ animationDuration: '2s' }}
-              onClick={() => setIsFilterModalOpen(!isFilterModalOpen)}
-            >
-               <div className="bg-[var(--text-midnight)] text-[var(--bg-white)] text-[10px] font-bold px-2 py-1 rounded-md shadow-[0_4px_12px_rgba(0,0,0,0.15)] flex items-center gap-1 whitespace-nowrap border border-[var(--bg-subtle)]">
-                 Use Filter
-                 {/* Triangle pointer */}
-                 <div className="absolute -bottom-[5px] right-5 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[5px] border-l-transparent border-r-transparent border-t-[#333] pointer-events-none"></div>
-                 <div className="absolute -bottom-[4px] right-5 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[5px] border-l-transparent border-r-transparent border-t-[#111111] pointer-events-none z-10"></div>
-               </div>
-            </div>
-
+        <div className="flex items-center gap-1.5">
+          {mode === "manual" && (
             <button
+              type="button"
+              onClick={() => setMode("wizard")}
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] transition-all"
+              title="Back to generator"
+            >
+              <ArrowLeft size={14} />
+              <span className="hidden sm:inline">Generator</span>
+            </button>
+          )}
+
+          {mode === "manual" && (
+            <button
+              type="button"
               onClick={() => setIsFilterModalOpen(!isFilterModalOpen)}
-              className="relative inline-flex items-center gap-1.5 h-9 px-3 bg-[var(--bg-white)] rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] transition-all duration-150"
+              className="inline-flex items-center gap-1.5 h-9 px-3 bg-[var(--bg-white)] rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] transition-all duration-150"
               style={{ boxShadow: "var(--shadow-ring), var(--shadow-contact)" }}
             >
-              <div className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span className="animate-ping bg-[#3b82f6] opacity-75 absolute inline-flex h-full w-full rounded-full"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2563eb]"></span>
-              </div>
               <SlidersHorizontal size={14} />
               <span className="hidden sm:inline">Filters</span>
             </button>
-          </div>
+          )}
 
           {/* Change Data */}
           <button
+            type="button"
             onClick={() => navigate('/', { state: { skipRedirect: true } })}
             className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] transition-all"
             title="Change course data"
@@ -212,6 +212,7 @@ const Header = ({
 
           {/* Theme Toggle */}
           <button
+            type="button"
             onClick={toggleTheme}
             className="h-9 w-9 flex items-center justify-center rounded-lg hover:bg-[var(--bg-off)] transition-colors text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
             aria-label="Toggle dark mode"
@@ -219,19 +220,23 @@ const Header = ({
             {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          {/* Mobile Search Toggle */}
-          <button
-            onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
-            className="md:hidden h-9 w-9 flex items-center justify-center rounded-lg hover:bg-[var(--bg-off)] transition-colors"
-          >
-            {isMobileSearchOpen ? <X size={18} className="text-[var(--text-mid)]" /> : <Search size={18} className="text-[var(--text-mid)]" />}
-          </button>
+          {/* Mobile Search Toggle (Manual mode only) */}
+          {mode === "manual" && (
+            <button
+              type="button"
+              onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
+              className="md:hidden h-9 w-9 flex items-center justify-center rounded-lg hover:bg-[var(--bg-off)] transition-colors"
+              aria-label="Toggle search"
+            >
+              {isMobileSearchOpen ? <X size={18} className="text-[var(--text-mid)]" /> : <Search size={18} className="text-[var(--text-mid)]" />}
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Mobile Search */}
-      {isMobileSearchOpen && (
-        <div className="md:hidden px-4 pb-3 pt-2 animate-fade-in-down" style={{ borderTop: "1px solid rgba(34,42,53,0.06)" }} ref={searchRef}>
+      {/* Mobile Search (Manual mode only) */}
+      {mode === "manual" && isMobileSearchOpen && (
+        <div className="md:hidden px-4 pb-3 pt-2 animate-fade-in-down border-t border-[var(--border-hairline)]" ref={searchRef}>
           <div className="relative">
             <input
               type="text"
@@ -239,30 +244,30 @@ const Header = ({
               onChange={(e) => { handleSearch(e.target.value); setIsSearchOpen(true); }}
               onFocus={() => { setIsSearchOpen(true); if (searchQuery?.trim()) handleSearch(searchQuery); }}
               placeholder="Search courses..."
-              className="w-full h-9 px-3 pl-9 pr-8 bg-[#f5f5f5] border-none rounded-lg text-[13px] text-[#242424] placeholder-[#b0b0b0] focus:outline-none focus:bg-white focus:shadow-[0_0_0_1px_rgba(34,42,53,0.12)]"
+              className="w-full h-9 px-3 pl-9 pr-8 bg-[var(--bg-subtle)] border-none rounded-lg text-[13px] text-[var(--text-charcoal)] placeholder-[var(--text-subtle)] focus:outline-none focus:bg-[var(--bg-white)] focus:shadow-[0_0_0_1px_var(--border-subtle)]"
               autoFocus
             />
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#b0b0b0] w-3.5 h-3.5" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-subtle)] w-3.5 h-3.5" />
             {searchQuery && (
-              <button onClick={clearSearch} className="absolute right-2 top-1/2 -translate-y-1/2 text-[#b0b0b0] hover:text-[#898989] p-0.5">
+              <button onClick={clearSearch} className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-subtle)] hover:text-[var(--text-mid)] p-0.5">
                 <X size={14} />
               </button>
             )}
           </div>
 
           {isSearchOpen && searchedCourses.length > 0 && (
-            <div className="mt-1.5 bg-white rounded-xl max-h-72 overflow-y-auto" style={{ boxShadow: "var(--shadow-card)" }}>
+            <div className="mt-1.5 bg-[var(--bg-white)] rounded-xl max-h-72 overflow-y-auto" style={{ boxShadow: "var(--shadow-card)" }}>
               <div className="py-1">
                 {searchedCourses.map((result) => (
-                  <SearchResultItem key={result._id || result.id} result={result} />
+                  <SearchResultItem key={result._id || result.uniqueId} result={result} />
                 ))}
               </div>
             </div>
           )}
 
           {isSearchOpen && searchQuery?.trim() !== "" && searchedCourses.length === 0 && (
-            <div className="mt-1.5 bg-white rounded-xl" style={{ boxShadow: "var(--shadow-card)" }}>
-              <div className="p-4 text-center text-[14px] text-[#898989]">No results for "{searchQuery}"</div>
+            <div className="mt-1.5 bg-[var(--bg-white)] rounded-xl" style={{ boxShadow: "var(--shadow-card)" }}>
+              <div className="p-4 text-center text-[14px] text-[var(--text-mid)]">No results for "{searchQuery}"</div>
             </div>
           )}
         </div>

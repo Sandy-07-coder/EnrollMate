@@ -9,7 +9,7 @@ import { showDuplicateToast } from "../utils/toasts/duplicate.toast";
 import { showSameSubjectToast } from "../utils/toasts/sameSubject.toast";
 import { showSuccessToast } from "../utils/toasts/success.toast";
 
-const FilterModal = ({ isFilterModalOpen, setIsFilterModalOpen }) => {
+const FilterModal = ({ isFilterModalOpen, setIsFilterModalOpen, openConflictModal }) => {
   const {
     filterOptions, filteredCourses, filterCourses, setFilterOptions,
     subjectDetails, getSubjectDetails, getCourseByName, courseByName, addSelectedCourses,
@@ -43,7 +43,7 @@ const FilterModal = ({ isFilterModalOpen, setIsFilterModalOpen }) => {
 
   const handleResetFilters = () => {
     setSelectedDays([]); setSelectedTimes([]); setNotConflict(false); setNotSameSubject(false);
-    setFilterOptions([], [], false); filterCourses(); handleBackToSubjects();
+    setFilterOptions([], [], false, false); filterCourses(); handleBackToSubjects();
   };
 
   const handleSubjectClick = (courseName) => {
@@ -55,7 +55,13 @@ const FilterModal = ({ isFilterModalOpen, setIsFilterModalOpen }) => {
     const result = addSelectedCourses(uniqueId);
     if (result.isDuplicate) { showDuplicateToast(); return; }
     if (result.isSameSubjects) { showSameSubjectToast(); return; }
-    if (result.isConflict) { showConflictToast(() => console.log(result.conflicts)); return; }
+    if (result.isConflict) {
+      showConflictToast(() => {
+        setIsFilterModalOpen(false);
+        openConflictModal?.(result);
+      });
+      return;
+    }
     showSuccessToast(); handleBackToSubjects(); handleApplyFilters();
   };
 
