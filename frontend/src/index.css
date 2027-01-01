@@ -366,24 +366,26 @@ body {
    INPUTS
    ============================================ */
 
-.input-modern {
-  background: var(--bg-white);
-  border: none;
-  box-shadow: var(--shadow-ring), var(--shadow-inset);
-  border-radius: var(--radius-md);
-  padding: 0.5rem 0.875rem;
-  color: var(--text-charcoal);
-  font-size: 0.875rem;
-  transition: box-shadow var(--duration-fast) var(--ease-out);
-}
+@layer components {
+  .input-modern {
+    background: var(--bg-white);
+    border: none;
+    box-shadow: var(--shadow-ring), var(--shadow-inset);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.875rem;
+    color: var(--text-charcoal);
+    font-size: 0.875rem;
+    transition: box-shadow var(--duration-fast) var(--ease-out);
+  }
 
-.input-modern:focus {
-  box-shadow: var(--shadow-ring), 0px 0px 0px 3px rgba(36, 36, 36, 0.12);
-  outline: none;
-}
+  .input-modern:focus {
+    box-shadow: var(--shadow-ring), 0px 0px 0px 3px rgba(36, 36, 36, 0.12);
+    outline: none;
+  }
 
-.input-modern::placeholder {
-  color: var(--text-subtle);
+  .input-modern::placeholder {
+    color: var(--text-subtle);
+  }
 }
 
 /* ============================================

@@ -120,13 +120,13 @@ const StepSelectCourses = () => {
           </div>
 
           <div className="relative">
-            <Search className="w-4 h-4 text-[var(--text-subtle)] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--text-subtle)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search courses..."
-              className="input-modern w-full h-10 pl-9 pr-9 text-[13px] rounded-lg"
+              className="input-modern w-full h-10 pl-10 pr-10 text-[13px] rounded-lg"
             />
             {query && (
               <button
