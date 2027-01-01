@@ -134,7 +134,7 @@ body {
 
 ::selection {
   background: var(--text-charcoal);
-  color: white;
+  color: var(--bg-white);
 }
 
 :focus-visible {
