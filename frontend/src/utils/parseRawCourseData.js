@@ -47,6 +47,7 @@ export function parseRawCourseData(rawText) {
   let courseCode = '';
   let credits = 0;
   let displayName = '';
+  let category = null;
   let section = '';
   let staff = '';
   let slots = [];
@@ -58,8 +59,10 @@ export function parseRawCourseData(rawText) {
       if (!coursesMap.has(uid)) {
         coursesMap.set(uid, {
           uniqueId: uid,
+          courseCode,
           courseName: `${courseCode} ${displayName} [${credits} Credits]`,
           displayName: displayName || courseCode,
+          category,
           staff,
           credits,
           slots: [...slots]
@@ -82,12 +85,16 @@ export function parseRawCourseData(rawText) {
       saveSection();
       courseCode = cm[1];
       credits = parseInt(cm[2]);
+      category = null;
       expectName = false;
       continue;
     }
 
-    // Category lines
-    if (/OPEN ELECTIVE|PROFESSIONAL|ENGINEERING SCIENCES|HUMANITIES|BASIC SCIENCES|EMPLOYABILITY|OTHERS/i.test(line)) continue;
+    // Category lines (retain for Case 0 credit tracking & filtering)
+    if (/OPEN ELECTIVE|PROFESSIONAL|ENGINEERING SCIENCES|HUMANITIES|BASIC SCIENCES|EMPLOYABILITY|OTHERS/i.test(line)) {
+      category = line.trim();
+      continue;
+    }
 
     if (line === 'Course overview') { expectName = true; continue; }
 

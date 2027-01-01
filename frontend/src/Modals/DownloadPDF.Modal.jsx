@@ -4,8 +4,9 @@ import { downloadTimetablePDF } from "../libs/downloadPDF";
 import { useCourseStore } from "../store/courseStore";
 import toast from "react-hot-toast";
 
-const DownloadPDFModal = ({ closeModal }) => {
-  const { selectedCourses } = useCourseStore();
+const DownloadPDFModal = ({ closeModal, coursesOverride = null }) => {
+  const { selectedCourses: storeCourses } = useCourseStore();
+  const selectedCourses = coursesOverride ?? storeCourses;
   const [filename, setFilename] = useState("my-timetable");
   const [isDownloading, setIsDownloading] = useState(false);
 

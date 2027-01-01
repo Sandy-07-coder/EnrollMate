@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================
    ENROLLMATE DESIGN SYSTEM v3
@@ -21,6 +22,12 @@
   --color-brand: #2563eb;       /* Clean vibrant professional blue */
   --color-brand-hover: #1d4ed8;
   --color-brand-subtle: #eff6ff;
+
+  /* === Borders === */
+  --border-subtle: rgba(34, 42, 53, 0.08);
+  --border-hairline: rgba(34, 42, 53, 0.06);
+  --scrollbar-thumb: #d4d4d4;
+  --scrollbar-thumb-hover: #a3a3a3;
 
   /* === Functional (minimal — only for status) === */
   --color-success: #16a34a;
@@ -73,6 +80,12 @@
   --bg-off: #18181b;
   --bg-subtle: #27272a;
 
+  /* === Borders === */
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb: #3f3f46;
+  --scrollbar-thumb-hover: #52525b;
+
   /* Shadows for Dark Mode */
   --shadow-ring: 0px 0px 0px 1px rgba(255, 255, 255, 0.1);
   --shadow-soft: 0px 4px 8px rgba(0, 0, 0, 0.5);
@@ -121,15 +134,15 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d4;
+  background: var(--scrollbar-thumb);
   border-radius: var(--radius-pill);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a3a3a3;
+  background: var(--scrollbar-thumb-hover);
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d4d4d4 transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 ::selection {
@@ -258,7 +271,7 @@ body {
 
 .btn-primary {
   background: var(--text-charcoal);
-  color: white;
+  color: var(--bg-white);
   font-weight: 600;
   padding: 0.625rem 1.5rem;
   border-radius: var(--radius-md);
@@ -299,7 +312,7 @@ body {
 
 .btn-brand {
   background-color: var(--color-brand);
-  color: var(--bg-white);
+  color: #ffffff;
   box-shadow: rgba(255, 255, 255, 0.15) 0px 2px 0px inset;
   transition: all var(--duration-fast) var(--ease-out);
 }
@@ -353,24 +366,26 @@ body {
    INPUTS
    ============================================ */
 
-.input-modern {
-  background: var(--bg-white);
-  border: none;
-  box-shadow: var(--shadow-ring), var(--shadow-inset);
-  border-radius: var(--radius-md);
-  padding: 0.5rem 0.875rem;
-  color: var(--text-charcoal);
-  font-size: 0.875rem;
-  transition: box-shadow var(--duration-fast) var(--ease-out);
-}
+@layer components {
+  .input-modern {
+    background: var(--bg-white);
+    border: none;
+    box-shadow: var(--shadow-ring), var(--shadow-inset);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.875rem;
+    color: var(--text-charcoal);
+    font-size: 0.875rem;
+    transition: box-shadow var(--duration-fast) var(--ease-out);
+  }
 
-.input-modern:focus {
-  box-shadow: var(--shadow-ring), 0px 0px 0px 3px rgba(36, 36, 36, 0.12);
-  outline: none;
-}
+  .input-modern:focus {
+    box-shadow: var(--shadow-ring), 0px 0px 0px 3px rgba(36, 36, 36, 0.12);
+    outline: none;
+  }
 
-.input-modern::placeholder {
-  color: var(--text-subtle);
+  .input-modern::placeholder {
+    color: var(--text-subtle);
+  }
 }
 
 /* ============================================
