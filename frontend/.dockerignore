@@ -1,1 +1,5 @@
 node_modules
+dist
+.env.local
+data/students.data.json
+.git
