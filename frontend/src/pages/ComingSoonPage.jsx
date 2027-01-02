@@ -5,9 +5,11 @@ import {
   Moon,
   Star,
   Play,
-  PieChart,
-  Bookmark,
-  CalendarDays,
+  Palette,
+  Code2,
+  Sparkles,
+  Database,
+  ArrowUpRight,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import toast, { Toaster } from "react-hot-toast";
@@ -25,25 +27,29 @@ const PREVIEWS = [
     label: "Timetable",
     src: "/timetable-preview.png",
     alt: "EnrollMate weekly timetable preview showing color-coded conflict-free courses",
-    caption:
-      "Auto-generate conflict-free schedules with free-day and faculty preferences.",
+    caption: "Conflict-free schedules in seconds.",
   },
   {
     key: "credits",
     label: "Credits",
     src: "/credits-preview.png",
     alt: "EnrollMate credits dashboard showing completed credits, donut chart, and category progress bars",
-    caption:
-      "Track completed and remaining degree credits across every category.",
+    caption: "Category-wise credit progress.",
   },
   {
     key: "lists",
     label: "Saved Lists",
     src: "/saved-lists-preview.png",
     alt: "EnrollMate Saved Lists modal with reusable semester plans and Share actions",
-    caption:
-      "Save course lists ahead of enrollment and share plans with friends in one click.",
+    caption: "Save & share course plans.",
   },
+];
+
+const CONTRIBUTE_AREAS = [
+  { icon: Palette, label: "Design" },
+  { icon: Code2, label: "Code" },
+  { icon: Sparkles, label: "Features" },
+  { icon: Database, label: "Course Data" },
 ];
 
 function formatCount(n) {
@@ -204,8 +210,8 @@ const ComingSoonPage = () => {
             </span>
             <span>
               {targetMs && remaining === 0
-                ? "We're Live · Built for SEC Students"
-                : "Launching Soon · Built for SEC Students"}
+                ? "We're Live · Open Source"
+                : "Launching Soon · Open Source"}
             </span>
           </div>
 
@@ -217,10 +223,8 @@ const ComingSoonPage = () => {
             </span>
           </h1>
 
-          <p className="text-[16px] text-[var(--text-mid)] leading-relaxed max-w-[480px] mb-6">
-            Track your remaining degree credits, save reusable course lists
-            ahead of time, and generate conflict-free timetables — all in one
-            clean app.
+          <p className="text-[16px] text-[var(--text-mid)] leading-relaxed max-w-[440px] mb-6">
+            Track credits, save course lists, and build conflict-free timetables.
           </p>
 
           {isCountdownLive && (
@@ -239,7 +243,7 @@ const ComingSoonPage = () => {
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 mb-3.5">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 mb-7">
             <a
               href={`https://github.com/${GITHUB_USERNAME}`}
               target="_blank"
@@ -285,16 +289,35 @@ const ComingSoonPage = () => {
             )}
           </div>
 
-          <p className="text-[13px] text-[var(--text-mid)] mb-7">
-            Follow <strong className="text-[var(--text-midnight)]">@{GITHUB_USERNAME}</strong> for
-            the launch drop, department updates, and open-source releases.
-          </p>
-
-          <div className="flex flex-wrap gap-2.5">
-            <FeatureChip icon={<PieChart size={14} />} label="Credit Tracker" />
-            <FeatureChip icon={<Bookmark size={14} />} label="Saved Lists" />
-            <FeatureChip icon={<CalendarDays size={14} />} label="Timetable Generator" />
-          </div>
+          <a
+            href={`https://github.com/${GITHUB_REPO}/issues`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-xl bg-[var(--bg-white)] p-4 max-w-[460px] transition-shadow hover:shadow-[var(--shadow-elevated)] group"
+            style={{ boxShadow: "var(--shadow-card)" }}
+          >
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="text-[12px] font-semibold text-[var(--text-midnight)]">
+                Open Source · Contribute
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--color-brand)]">
+                Join on GitHub
+                <ArrowUpRight
+                  size={13}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {CONTRIBUTE_AREAS.map(({ icon, label }) => (
+                <FeatureChip
+                  key={label}
+                  icon={React.createElement(icon, { size: 13 })}
+                  label={label}
+                />
+              ))}
+            </div>
+          </a>
         </section>
 
         {/* Right — Interactive Preview */}
@@ -391,10 +414,7 @@ const TimeUnit = ({ value, label }) => (
 );
 
 const FeatureChip = ({ icon, label }) => (
-  <span
-    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-white)] text-[12px] font-semibold text-[var(--text-charcoal)]"
-    style={{ boxShadow: "var(--shadow-ring)" }}
-  >
+  <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-[var(--bg-subtle)] text-[11px] font-semibold text-[var(--text-charcoal)] whitespace-nowrap">
     <span className="text-[var(--color-brand)]">{icon}</span>
     {label}
   </span>
