@@ -4,14 +4,13 @@ import {
   Sun,
   Moon,
   Star,
-  Play,
   Palette,
   Code2,
   Sparkles,
   Database,
   ArrowUpRight,
 } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaYoutube } from "react-icons/fa";
 import toast, { Toaster } from "react-hot-toast";
 import { useThemeStore } from "../store/themeStore";
 
@@ -211,17 +210,17 @@ const ComingSoonPage = () => {
             <span>
               {targetMs && remaining === 0
                 ? "We're Live · Open Source"
-                : "Launching Soon · Open Source"}
+                : "Open Source · Built for SEC"}
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(36px,4.6vw,54px)] font-bold text-[var(--text-midnight)] leading-[1.06] tracking-[-0.03em] mb-4">
-            Enrollment day,
-            <br />
-            <span className="text-[var(--color-brand)]">
-              finally stress-free.
-            </span>
+          <h1 className="font-display text-[clamp(44px,5.8vw,66px)] font-bold text-[var(--text-midnight)] leading-[1.02] tracking-[-0.035em] mb-3">
+            {targetMs && remaining === 0 ? "We're Live" : "Coming Soon"}
           </h1>
+
+          <p className="font-display text-[20px] sm:text-[22px] font-semibold text-[var(--color-brand)] leading-snug tracking-[-0.015em] mb-3">
+            Enrollment day, finally stress-free.
+          </p>
 
           <p className="text-[16px] text-[var(--text-mid)] leading-relaxed max-w-[440px] mb-6">
             Track credits, save course lists, and build conflict-free timetables.
@@ -263,13 +262,16 @@ const ComingSoonPage = () => {
               href={`https://github.com/${GITHUB_REPO}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-11 px-4 rounded-lg bg-[var(--bg-white)] text-[var(--text-charcoal)] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-shadow hover:shadow-[var(--shadow-elevated)]"
-              style={{ boxShadow: "var(--shadow-card)" }}
+              className="h-11 px-4 rounded-lg bg-[var(--color-success)] text-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-all hover:brightness-95"
+              style={{
+                boxShadow:
+                  "rgba(255, 255, 255, 0.15) 0px 2px 0px inset, 0 6px 16px rgba(22, 163, 74, 0.25)",
+              }}
             >
-              <Star size={15} />
+              <Star size={15} className="fill-white/20" />
               <span>Star Repo</span>
               {stars && (
-                <span className="min-w-[22px] h-5 px-1.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-charcoal)] text-[11px] font-bold inline-flex items-center justify-center tabular-nums">
+                <span className="min-w-[22px] h-5 px-1.5 rounded-full bg-white/20 text-white text-[11px] font-bold inline-flex items-center justify-center tabular-nums">
                   {stars}
                 </span>
               )}
@@ -283,7 +285,7 @@ const ComingSoonPage = () => {
                 className="h-11 px-4 rounded-lg bg-[var(--bg-white)] text-[var(--text-charcoal)] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-shadow hover:shadow-[var(--shadow-elevated)]"
                 style={{ boxShadow: "var(--shadow-card)" }}
               >
-                <Play size={15} />
+                <FaYoutube className="w-[18px] h-[18px] text-[#FF0000]" />
                 <span>Watch Demo</span>
               </a>
             )}
@@ -375,17 +377,42 @@ const ComingSoonPage = () => {
       {/* Footer */}
       <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-white)]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-6 min-h-[58px] py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-[var(--text-mid)]">
-          <p>
-            Built by{" "}
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[var(--text-midnight)] hover:text-[var(--color-brand)] hover:underline"
-            >
-              Santhosh Sandy
-            </a>{" "}
-            ·{" "}
+          <p className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+            <span>
+              Built by{" "}
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--text-midnight)] hover:text-[var(--color-brand)] hover:underline"
+              >
+                Santhosh Sandy
+              </a>
+            </span>
+            <span className="opacity-40">·</span>
+            <span>
+              <a
+                href="https://www.linkedin.com/in/bala-saravanan-k/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--text-midnight)] hover:text-[var(--color-brand)] hover:underline"
+              >
+                Bala Saravanan K
+              </a>
+            </span>
+            <span className="opacity-40">·</span>
+            <span>
+              Concept{" "}
+              <a
+                href="http://www.linkedin.com/in/prakathis-wararn-5672b9372"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--text-midnight)] hover:text-[var(--color-brand)] hover:underline"
+              >
+                Prahathieswaran
+              </a>
+            </span>
+            <span className="opacity-40">·</span>
             <a
               href={`https://github.com/${GITHUB_REPO}`}
               target="_blank"
