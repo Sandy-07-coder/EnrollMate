@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PasteDataModal from "../Modals/PasteDataModal";
+import { useAuthStore } from "../store/authStore";
 import { motion } from "framer-motion";
 import {
   FaGithub,
@@ -18,9 +19,18 @@ import {
 
 const LandingPage = () => {
   const navigate = useNavigate();
+  const user = useAuthStore((state) => state.user);
   const [isPasteModalOpen, setIsPasteModalOpen] = useState(false);
 
   const goToHomePage = () => navigate("/home");
+
+  const handlePasteClick = () => {
+    if (!user) {
+      navigate("/auth", { state: { from: "/home" } });
+      return;
+    }
+    setIsPasteModalOpen(true);
+  };
 
   const features = [
     {
@@ -149,7 +159,7 @@ const LandingPage = () => {
                 </button>
 
                 <button
-                  onClick={() => setIsPasteModalOpen(true)}
+                  onClick={handlePasteClick}
                   className="inline-flex items-center gap-2 h-12 px-6 bg-[var(--bg-white)] text-[var(--text-charcoal)] text-[15px] font-medium rounded-lg transition-all"
                   style={{
                     boxShadow: "var(--shadow-card)",
@@ -346,7 +356,9 @@ const LandingPage = () => {
         </div>
       </section>
 
-      <PasteDataModal isOpen={isPasteModalOpen} onClose={() => setIsPasteModalOpen(false)} />
+      {user && (
+        <PasteDataModal isOpen={isPasteModalOpen} onClose={() => setIsPasteModalOpen(false)} />
+      )}
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   CalendarDays,
   PieChart,
@@ -21,7 +21,13 @@ const IS_GOOGLE_CONFIGURED =
 
 const AuthPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, googleLogin, logout, setUser, loading } = useAuthStore();
+
+  const destination =
+    location.state?.from && location.state.from !== "/auth"
+      ? location.state.from
+      : "/credits";
 
   const [step, setStep] = useState("entry"); // 'entry' | 'confirm' | 'not_found' | 'already_mapped' | 'manual'
   const [registerNo, setRegisterNo] = useState("");
@@ -67,14 +73,14 @@ const AuthPage = () => {
     }
   }, []);
 
-  // Redirect already-linked returning users straight to Credits
+  // Redirect already-linked returning users to their intended destination
   useEffect(() => {
     if (user?.verification_status === "verified" || user?.verification_status === "self_reported") {
       if (step === "entry") {
-        navigate("/credits", { replace: true });
+        navigate(destination, { replace: true });
       }
     }
-  }, [user, step, navigate]);
+  }, [user, step, navigate, destination]);
 
   // Dynamically load Google Identity Services button when client ID is configured
   useEffect(() => {
@@ -98,13 +104,13 @@ const AuthPage = () => {
           }
 
           const signedUser = res.user;
-          // Returning linked student goes straight to Credits
+          // Returning linked student goes to intended destination
           if (
             signedUser.verification_status === "verified" ||
             signedUser.verification_status === "self_reported"
           ) {
             toast.success("Signed in!");
-            navigate("/credits", { replace: true });
+            navigate(destination, { replace: true });
             return;
           }
 
@@ -156,7 +162,7 @@ const AuthPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [googleLogin, navigate, runLookup, step]);
+  }, [googleLogin, navigate, destination, runLookup, step]);
 
   const handleAlreadyAuthedLookup = async (e) => {
     e.preventDefault();
@@ -178,7 +184,7 @@ const AuthPage = () => {
       });
       setUser(data.user);
       toast.success("Account linked!");
-      navigate("/credits", { replace: true });
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(getApiError(err, "Could not link account"));
     } finally {
@@ -199,7 +205,7 @@ const AuthPage = () => {
       });
       setUser(data.user);
       toast.success("Profile saved!");
-      navigate("/credits", { replace: true });
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(getApiError(err, "Could not save profile"));
     } finally {
@@ -616,15 +622,6 @@ const AuthPage = () => {
             </form>
           )}
 
-          <div className="pt-2 text-center">
-            <Link
-              to="/home"
-              className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] transition-colors"
-            >
-              Continue without account
-              <ArrowRight size={12} />
-            </Link>
-          </div>
         </div>
       </div>
     </div>
