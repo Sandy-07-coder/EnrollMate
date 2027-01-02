@@ -344,7 +344,11 @@ const Header = ({
                       setIsMenuOpen(false);
                       await logout();
                       resetCredits();
-                      navigate("/auth", { replace: true });
+                      const comingSoon =
+                        String(import.meta.env.VITE_COMING_SOON || "")
+                          .trim()
+                          .toLowerCase() === "true";
+                      navigate(comingSoon ? "/" : "/auth", { replace: true });
                     }}
                     className="w-full px-3.5 py-2 text-[12px] font-medium text-[var(--color-danger)] hover:bg-[var(--bg-off)] flex items-center gap-2 text-left border-t border-[var(--border-hairline)] mt-1"
                   >

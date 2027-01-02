@@ -19,15 +19,17 @@ const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID || "").trim();
 const IS_GOOGLE_CONFIGURED =
   Boolean(GOOGLE_CLIENT_ID) && !GOOGLE_CLIENT_ID.includes("your-google-client-id");
 
-const AuthPage = () => {
+const AuthPage = ({ defaultDestination = "/credits", isPreviewBypass = false }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, googleLogin, logout, setUser, loading } = useAuthStore();
 
   const destination =
-    location.state?.from && location.state.from !== "/auth"
+    location.state?.from &&
+    location.state.from !== "/auth" &&
+    location.state.from !== "/bypass"
       ? location.state.from
-      : "/credits";
+      : defaultDestination;
 
   const [step, setStep] = useState("entry"); // 'entry' | 'confirm' | 'not_found' | 'already_mapped' | 'manual'
   const [registerNo, setRegisterNo] = useState("");
@@ -308,6 +310,11 @@ const AuthPage = () => {
 
         <div className="w-full max-w-[360px] space-y-6">
           <div>
+            {isPreviewBypass && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--color-brand-subtle)] dark:bg-[#2563eb]/15 text-[var(--color-brand)] text-[11px] font-semibold mb-3">
+                Preview Access
+              </span>
+            )}
             <h2 className="font-display text-[24px] font-bold text-[var(--text-midnight)] tracking-tight">
               {step === "confirm"
                 ? "Confirm your profile"

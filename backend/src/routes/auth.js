@@ -9,6 +9,19 @@ import { sanitizeUser } from "../utils/mask.js";
 
 const router = express.Router();
 
+function isComingSoonActive() {
+  return String(process.env.COMING_SOON || "").trim().toLowerCase() === "true";
+}
+
+function isAllowedDuringComingSoon(email) {
+  if (!email) return false;
+  const allowlist = String(process.env.PREVIEW_ALLOWLIST || "")
+    .split(",")
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean);
+  return allowlist.includes(email.toLowerCase());
+}
+
 const googleSchema = z.object({
   idToken: z.string().min(10, "Google token required"),
 });
@@ -31,6 +44,12 @@ router.post("/google", validateBody(googleSchema), async (req, res, next) => {
     }
 
     const email = payload.email.toLowerCase();
+    if (isComingSoonActive() && !isAllowedDuringComingSoon(email)) {
+      return res.status(403).json({
+        error: "EnrollMate is launching soon. This Google account does not have preview access.",
+      });
+    }
+
     let user = await User.findOne({
       $or: [{ google_id: payload.sub }, { email }],
     });
@@ -60,6 +79,12 @@ router.post("/logout", (_req, res) => {
 });
 
 router.get("/me", requireAuth, (req, res) => {
+  if (isComingSoonActive() && !isAllowedDuringComingSoon(req.user.email)) {
+    clearAuthCookie(res);
+    return res.status(403).json({
+      error: "EnrollMate is launching soon. Preview access required.",
+    });
+  }
   return res.json({ user: sanitizeUser(req.user) });
 });
 
