@@ -11,10 +11,12 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import { useAuthStore } from "../store/authStore";
 
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
+const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID || "").trim();
+const IS_GOOGLE_CONFIGURED =
+  Boolean(GOOGLE_CLIENT_ID) && !GOOGLE_CLIENT_ID.includes("your-google-client-id");
 
 const AuthPage = () => {
   const navigate = useNavigate();
@@ -35,14 +37,18 @@ const AuthPage = () => {
 
   // Dynamically load Google Identity Services button when client ID is configured
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID || !googleBtnRef.current) return;
+    if (mode === "forgot" || !IS_GOOGLE_CONFIGURED || !googleBtnRef.current) return;
 
+    let cancelled = false;
     const initGoogle = () => {
-      if (!window.google?.accounts?.id || !googleBtnRef.current) return;
+      if (cancelled || !window.google?.accounts?.id || !googleBtnRef.current) return;
       window.google.accounts.id.initialize({
         client_id: GOOGLE_CLIENT_ID,
         callback: async (response) => {
-          if (!response?.credential) return;
+          if (!response?.credential) {
+            setFeedback({ type: "error", text: "Google did not return a credential." });
+            return;
+          }
           const res = await googleLogin(response.credential);
           if (res.ok) {
             toast.success("Signed in!");
@@ -64,7 +70,18 @@ const AuthPage = () => {
 
     if (window.google?.accounts?.id) {
       initGoogle();
-      return;
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+    if (existing) {
+      existing.addEventListener("load", initGoogle);
+      return () => {
+        cancelled = true;
+        existing.removeEventListener("load", initGoogle);
+      };
     }
 
     const script = document.createElement("script");
@@ -72,7 +89,16 @@ const AuthPage = () => {
     script.async = true;
     script.defer = true;
     script.onload = initGoogle;
+    script.onerror = () => {
+      if (!cancelled) {
+        setFeedback({ type: "error", text: "Failed to load Google Sign-In script." });
+      }
+    };
     document.body.appendChild(script);
+
+    return () => {
+      cancelled = true;
+    };
   }, [googleLogin, navigate, mode]);
 
   const handleSubmit = async (e) => {
@@ -123,6 +149,20 @@ const AuthPage = () => {
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] bg-[var(--bg-white)] transition-colors duration-200">
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          duration: 3500,
+          style: {
+            background: "var(--bg-white)",
+            color: "var(--text-charcoal)",
+            borderRadius: "10px",
+            boxShadow: "var(--shadow-card)",
+            fontSize: "13px",
+            fontWeight: "500",
+          },
+        }}
+      />
       {/* Left — Showcase Panel (Laptop / Desktop) */}
       <div className="hidden lg:flex flex-col justify-between p-10 xl:p-14 bg-[var(--bg-off)] border-r border-[var(--border-hairline)]">
         <Link to="/" className="inline-flex items-center gap-2.5 w-fit hover:opacity-80 transition-opacity">
@@ -340,14 +380,17 @@ const AuthPage = () => {
                 <span className="h-px flex-1 bg-[var(--border-hairline)]" />
               </div>
 
-              {GOOGLE_CLIENT_ID ? (
-                <div ref={googleBtnRef} className="flex justify-center" />
+              {IS_GOOGLE_CONFIGURED ? (
+                <div ref={googleBtnRef} className="flex justify-center min-h-[40px]" />
               ) : (
                 <button
                   type="button"
-                  onClick={() =>
-                    toast("Set VITE_GOOGLE_CLIENT_ID in frontend/.env to enable Google Sign-In")
-                  }
+                  onClick={() => {
+                    const msg =
+                      "Add VITE_GOOGLE_CLIENT_ID to frontend/.env and restart Vite to enable Google Sign-In.";
+                    setFeedback({ type: "error", text: msg });
+                    toast.error(msg);
+                  }}
                   className="w-full h-10 rounded-lg bg-[var(--bg-white)] text-[var(--text-charcoal)] border border-[var(--border-subtle)] hover:bg-[var(--bg-off)] text-[13px] font-medium inline-flex items-center justify-center gap-2.5 transition-colors"
                   style={{ boxShadow: "var(--shadow-card)" }}
                 >

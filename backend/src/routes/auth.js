@@ -17,7 +17,6 @@ import { sendVerificationEmail, sendPasswordResetEmail } from "../utils/email.js
 import { sanitizeUser } from "../utils/mask.js";
 
 const router = express.Router();
-const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID || undefined);
 
 const registerSchema = z.object({
   email: z.string().email("Valid email required").transform((s) => s.trim().toLowerCase()),
@@ -163,11 +162,12 @@ router.post("/login", validateBody(loginSchema), async (req, res, next) => {
 
 router.post("/google", validateBody(googleSchema), async (req, res, next) => {
   try {
-    const clientId = process.env.GOOGLE_CLIENT_ID;
-    if (!clientId) {
-      return res.status(503).json({ error: "Google sign-in is not configured" });
+    const clientId = (process.env.GOOGLE_CLIENT_ID || "").trim();
+    if (!clientId || clientId.includes("your-google-client-id")) {
+      return res.status(503).json({ error: "Google sign-in is not configured on backend" });
     }
 
+    const googleClient = new OAuth2Client(clientId);
     const ticket = await googleClient.verifyIdToken({
       idToken: req.validated.idToken,
       audience: clientId,
