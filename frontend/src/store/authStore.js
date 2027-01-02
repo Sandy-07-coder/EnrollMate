@@ -17,34 +17,6 @@ export const useAuthStore = create((set) => ({
     }
   },
 
-  login: async (email, password) => {
-    set({ loading: true });
-    try {
-      const { data } = await api.post("/auth/login", { email, password });
-      set({ user: data.user, loading: false });
-      return { ok: true, user: data.user };
-    } catch (err) {
-      set({ loading: false });
-      return {
-        ok: false,
-        error: getApiError(err, "Login failed"),
-        code: err?.response?.data?.code,
-      };
-    }
-  },
-
-  register: async (email, password) => {
-    set({ loading: true });
-    try {
-      const { data } = await api.post("/auth/register", { email, password });
-      set({ loading: false });
-      return { ok: true, message: data.message };
-    } catch (err) {
-      set({ loading: false });
-      return { ok: false, error: getApiError(err, "Sign up failed") };
-    }
-  },
-
   googleLogin: async (idToken) => {
     set({ loading: true });
     try {
@@ -54,24 +26,6 @@ export const useAuthStore = create((set) => ({
     } catch (err) {
       set({ loading: false });
       return { ok: false, error: getApiError(err, "Google sign-in failed") };
-    }
-  },
-
-  resendVerification: async (email) => {
-    try {
-      const { data } = await api.post("/auth/resend-verification", { email });
-      return { ok: true, message: data.message };
-    } catch (err) {
-      return { ok: false, error: getApiError(err, "Could not resend email") };
-    }
-  },
-
-  forgotPassword: async (email) => {
-    try {
-      const { data } = await api.post("/auth/forgot-password", { email });
-      return { ok: true, message: data.message };
-    } catch (err) {
-      return { ok: false, error: getApiError(err, "Request failed") };
     }
   },
 

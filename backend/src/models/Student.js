@@ -30,6 +30,12 @@ const studentSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    // SBC / FC student track group (1 or 2)
+    batch_group: {
+      type: Number,
+      enum: [1, 2],
+      default: null,
+    },
     regulation: {
       type: String,
       enum: ["r19", "r24"],

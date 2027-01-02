@@ -1,17 +1,18 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   CalendarDays,
   PieChart,
   Bookmark,
-  Mail,
-  Lock,
   ArrowRight,
   Loader2,
   CheckCircle2,
   AlertCircle,
+  AlertTriangle,
+  GraduationCap,
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
+import { api, getApiError } from "../api/client";
 import { useAuthStore } from "../store/authStore";
 
 const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID || "").trim();
@@ -20,24 +21,64 @@ const IS_GOOGLE_CONFIGURED =
 
 const AuthPage = () => {
   const navigate = useNavigate();
-  const { user, login, register, googleLogin, forgotPassword, resendVerification, loading } =
-    useAuthStore();
+  const { user, googleLogin, logout, setUser, loading } = useAuthStore();
 
-  const [mode, setMode] = useState("login"); // 'login' | 'signup' | 'forgot'
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [feedback, setFeedback] = useState(null); // { type: 'error'|'success', text, showResend? }
+  const [step, setStep] = useState("entry"); // 'entry' | 'confirm' | 'not_found' | 'already_mapped' | 'manual'
+  const [registerNo, setRegisterNo] = useState("");
+  const [isLateral, setIsLateral] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const [maskedEmail, setMaskedEmail] = useState("");
+  const [dept, setDept] = useState("CSE");
+  const [batch, setBatch] = useState(2026);
+  const [regulation, setRegulation] = useState("r24");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
   const googleBtnRef = useRef(null);
+  const regNoRef = useRef(registerNo);
+  const lateralRef = useRef(isLateral);
+  regNoRef.current = registerNo;
+  lateralRef.current = isLateral;
 
-  useEffect(() => {
-    if (user) {
-      navigate("/home", { replace: true });
+  const entryType = isLateral ? "lateral" : "regular";
+
+  const runLookup = useCallback(async (reg, entry) => {
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await api.post("/onboarding/lookup", {
+        register_number: reg,
+        entry_type: entry,
+      });
+      setPreview(data.preview);
+      setStep("confirm");
+    } catch (err) {
+      const status = err?.response?.status;
+      if (status === 404) setStep("not_found");
+      else if (status === 409) {
+        setMaskedEmail(err?.response?.data?.masked_email || "***");
+        setStep("already_mapped");
+      } else {
+        setError(getApiError(err, "Lookup failed"));
+      }
+    } finally {
+      setBusy(false);
     }
-  }, [user, navigate]);
+  }, []);
+
+  // Redirect already-linked returning users straight to Credits
+  useEffect(() => {
+    if (user?.verification_status === "verified" || user?.verification_status === "self_reported") {
+      if (step === "entry") {
+        navigate("/credits", { replace: true });
+      }
+    }
+  }, [user, step, navigate]);
 
   // Dynamically load Google Identity Services button when client ID is configured
   useEffect(() => {
-    if (mode === "forgot" || !IS_GOOGLE_CONFIGURED || !googleBtnRef.current) return;
+    if (step !== "entry" || !IS_GOOGLE_CONFIGURED || !googleBtnRef.current) return;
 
     let cancelled = false;
     const initGoogle = () => {
@@ -46,15 +87,33 @@ const AuthPage = () => {
         client_id: GOOGLE_CLIENT_ID,
         callback: async (response) => {
           if (!response?.credential) {
-            setFeedback({ type: "error", text: "Google did not return a credential." });
+            setError("Google did not return a credential.");
             return;
           }
+          setError("");
           const res = await googleLogin(response.credential);
-          if (res.ok) {
+          if (!res.ok) {
+            setError(res.error);
+            return;
+          }
+
+          const signedUser = res.user;
+          // Returning linked student goes straight to Credits
+          if (
+            signedUser.verification_status === "verified" ||
+            signedUser.verification_status === "self_reported"
+          ) {
             toast.success("Signed in!");
-            navigate("/home", { replace: true });
+            navigate("/credits", { replace: true });
+            return;
+          }
+
+          // New student with Register Number entered -> lookup & confirm
+          const reg = regNoRef.current.trim().toUpperCase();
+          if (reg.length >= 6) {
+            await runLookup(reg, lateralRef.current ? "lateral" : "regular");
           } else {
-            setFeedback({ type: "error", text: res.error });
+            toast.success("Google connected! Enter your register number.");
           }
         },
       });
@@ -90,61 +149,82 @@ const AuthPage = () => {
     script.defer = true;
     script.onload = initGoogle;
     script.onerror = () => {
-      if (!cancelled) {
-        setFeedback({ type: "error", text: "Failed to load Google Sign-In script." });
-      }
+      if (!cancelled) setError("Failed to load Google Sign-In.");
     };
     document.body.appendChild(script);
 
     return () => {
       cancelled = true;
     };
-  }, [googleLogin, navigate, mode]);
+  }, [googleLogin, navigate, runLookup, step]);
 
-  const handleSubmit = async (e) => {
+  const handleAlreadyAuthedLookup = async (e) => {
     e.preventDefault();
-    setFeedback(null);
-
-    if (mode === "forgot") {
-      const res = await forgotPassword(email);
-      setFeedback(
-        res.ok
-          ? { type: "success", text: res.message }
-          : { type: "error", text: res.error }
-      );
+    const reg = registerNo.trim().toUpperCase();
+    if (reg.length < 6) {
+      setError("Enter a valid register number");
       return;
     }
+    await runLookup(reg, entryType);
+  };
 
-    if (mode === "signup") {
-      const res = await register(email, password);
-      setFeedback(
-        res.ok
-          ? { type: "success", text: res.message }
-          : { type: "error", text: res.error }
-      );
-      return;
-    }
-
-    const res = await login(email, password);
-    if (res.ok) {
-      toast.success("Signed in!");
-      navigate("/home", { replace: true });
-    } else {
-      setFeedback({
-        type: "error",
-        text: res.error,
-        showResend: res.code === "EMAIL_NOT_VERIFIED",
+  const handleConfirmLink = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await api.post("/onboarding/confirm", {
+        register_number: preview.register_number,
+        entry_type: preview.entry_type,
       });
+      setUser(data.user);
+      toast.success("Account linked!");
+      navigate("/credits", { replace: true });
+    } catch (err) {
+      setError(getApiError(err, "Could not link account"));
+    } finally {
+      setBusy(false);
     }
   };
 
-  const handleResend = async () => {
-    const res = await resendVerification(email);
-    setFeedback(
-      res.ok
-        ? { type: "success", text: res.message }
-        : { type: "error", text: res.error }
-    );
+  const handleManualSubmit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await api.post("/onboarding/manual", {
+        dept,
+        batch: Number(batch),
+        regulation,
+        entry_type: entryType,
+      });
+      setUser(data.user);
+      toast.success("Profile saved!");
+      navigate("/credits", { replace: true });
+    } catch (err) {
+      setError(getApiError(err, "Could not save profile"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleRequest = async (type) => {
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await api.post("/onboarding/request", {
+        register_number: registerNo.trim().toUpperCase(),
+        entry_type: entryType,
+        type,
+        note,
+      });
+      if (data.user) setUser(data.user);
+      toast.success("Request sent for review");
+      navigate("/home", { replace: true });
+    } catch (err) {
+      setError(getApiError(err, "Could not submit request"));
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -163,6 +243,7 @@ const AuthPage = () => {
           },
         }}
       />
+
       {/* Left — Showcase Panel (Laptop / Desktop) */}
       <div className="hidden lg:flex flex-col justify-between p-10 xl:p-14 bg-[var(--bg-off)] border-r border-[var(--border-hairline)]">
         <Link to="/" className="inline-flex items-center gap-2.5 w-fit hover:opacity-80 transition-opacity">
@@ -207,7 +288,7 @@ const AuthPage = () => {
         </p>
       </div>
 
-      {/* Right — Auth Form */}
+      {/* Right — Register Number + Connect with Google */}
       <div className="flex flex-col items-center justify-center p-6 sm:p-10">
         <Link to="/" className="lg:hidden inline-flex items-center gap-2 mb-8">
           <img src="/logo-transparent.png" alt="EnrollMate" className="h-10 w-10 object-contain" />
@@ -219,186 +300,320 @@ const AuthPage = () => {
         <div className="w-full max-w-[360px] space-y-6">
           <div>
             <h2 className="font-display text-[24px] font-bold text-[var(--text-midnight)] tracking-tight">
-              {mode === "login"
-                ? "Welcome back"
-                : mode === "signup"
-                ? "Create account"
-                : "Reset password"}
+              {step === "confirm"
+                ? "Confirm your profile"
+                : step === "manual"
+                ? "Manual setup"
+                : "Connect student ID"}
             </h2>
             <p className="text-[13px] text-[var(--text-mid)] mt-1">
-              {mode === "forgot"
-                ? "We'll email you a reset link."
-                : "Sync lists & track degree credits."}
+              {step === "confirm"
+                ? "Verify these details before linking Gmail."
+                : step === "entry"
+                ? "Enter your register number, then connect Gmail."
+                : step === "not_found"
+                ? "We couldn't find that register number."
+                : step === "already_mapped"
+                ? "This ID is linked to another account."
+                : "Pick your department details."}
             </p>
           </div>
 
-          {mode !== "forgot" && (
-            <div className="grid grid-cols-2 p-1 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("login");
-                  setFeedback(null);
-                }}
-                className={`h-8 rounded-md text-[13px] font-semibold transition-all ${
-                  mode === "login"
-                    ? "bg-[var(--bg-white)] text-[var(--text-midnight)] shadow-sm"
-                    : "text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
-                }`}
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("signup");
-                  setFeedback(null);
-                }}
-                className={`h-8 rounded-md text-[13px] font-semibold transition-all ${
-                  mode === "signup"
-                    ? "bg-[var(--bg-white)] text-[var(--text-midnight)] shadow-sm"
-                    : "text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
-                }`}
-              >
-                Sign Up
-              </button>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-3.5">
-            <div>
-              <label htmlFor="auth-email" className="block text-[12px] font-medium text-[var(--text-mid)] mb-1.5">
-                Email
-              </label>
-              <div className="relative">
-                <Mail size={15} className="text-[var(--text-subtle)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  id="auth-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@college.edu"
-                  className="input-modern w-full h-10 pl-9 pr-3 text-[13px] rounded-lg"
-                />
-              </div>
-            </div>
-
-            {mode !== "forgot" && (
+          {step === "entry" && (
+            <form onSubmit={handleAlreadyAuthedLookup} className="space-y-4">
               <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="auth-password" className="text-[12px] font-medium text-[var(--text-mid)]">
-                    Password
-                  </label>
-                  {mode === "login" && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMode("forgot");
-                        setFeedback(null);
-                      }}
-                      className="text-[11px] font-medium text-[var(--color-brand)] hover:underline"
-                    >
-                      Forgot?
-                    </button>
-                  )}
-                </div>
+                <label htmlFor="auth-reg" className="block text-[12px] font-medium text-[var(--text-mid)] mb-1.5">
+                  Register Number
+                </label>
                 <div className="relative">
-                  <Lock size={15} className="text-[var(--text-subtle)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <GraduationCap size={15} className="text-[var(--text-subtle)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
-                    id="auth-password"
-                    type="password"
-                    required
-                    minLength={mode === "signup" ? 8 : 1}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={mode === "signup" ? "Min 8 characters" : "••••••••"}
-                    className="input-modern w-full h-10 pl-9 pr-3 text-[13px] rounded-lg"
+                    id="auth-reg"
+                    type="text"
+                    value={registerNo}
+                    onChange={(e) => {
+                      setRegisterNo(e.target.value);
+                      if (error) setError("");
+                    }}
+                    placeholder="e.g. 212226040001"
+                    className="input-modern w-full h-10 pl-9 pr-3 font-mono text-[13px] rounded-lg"
+                    autoFocus
                   />
                 </div>
               </div>
-            )}
 
-            {feedback && (
-              <div
-                className={`p-3 rounded-lg text-[12px] flex items-start gap-2 border ${
-                  feedback.type === "success"
-                    ? "bg-[var(--color-success-soft)] dark:bg-green-500/15 border-[var(--color-success)]/25 text-[var(--color-success)]"
-                    : "bg-[var(--color-danger-soft)] dark:bg-red-500/15 border-[var(--color-danger)]/25 text-[var(--color-danger)]"
-                }`}
-              >
-                {feedback.type === "success" ? (
-                  <CheckCircle2 size={14} className="shrink-0 mt-0.5" />
-                ) : (
+              <label className="flex items-center gap-2.5 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={isLateral}
+                  onChange={(e) => setIsLateral(e.target.checked)}
+                  className="w-4 h-4 accent-[var(--color-brand)] cursor-pointer"
+                />
+                <span className="text-[13px] font-medium text-[var(--text-charcoal)]">
+                  Lateral Entry
+                </span>
+              </label>
+
+              {error && (
+                <div className="p-3 rounded-lg text-[12px] flex items-start gap-2 border bg-[var(--color-danger-soft)] dark:bg-red-500/15 border-[var(--color-danger)]/25 text-[var(--color-danger)]">
                   <AlertCircle size={14} className="shrink-0 mt-0.5" />
-                )}
-                <div className="space-y-1">
-                  <p>{feedback.text}</p>
-                  {feedback.showResend && (
-                    <button
-                      type="button"
-                      onClick={handleResend}
-                      className="underline font-semibold"
-                    >
-                      Resend verification email
-                    </button>
-                  )}
+                  <span>{error}</span>
                 </div>
-              </div>
-            )}
+              )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-brand w-full h-10 rounded-lg text-[13px] font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50"
-            >
-              {loading && <Loader2 size={14} className="animate-spin" />}
-              {mode === "login"
-                ? "Sign In"
-                : mode === "signup"
-                ? "Create Account"
-                : "Send Reset Link"}
-            </button>
-          </form>
-
-          {mode === "forgot" ? (
-            <button
-              type="button"
-              onClick={() => {
-                setMode("login");
-                setFeedback(null);
-              }}
-              className="w-full text-[12px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
-            >
-              Back to Sign In
-            </button>
-          ) : (
-            <>
-              <div className="flex items-center gap-3 text-[11px] text-[var(--text-subtle)] uppercase tracking-wider">
-                <span className="h-px flex-1 bg-[var(--border-hairline)]" />
-                or
-                <span className="h-px flex-1 bg-[var(--border-hairline)]" />
-              </div>
-
-              {IS_GOOGLE_CONFIGURED ? (
-                <div ref={googleBtnRef} className="flex justify-center min-h-[40px]" />
+              {user ? (
+                <div className="space-y-2.5">
+                  <p className="text-[11px] text-[var(--text-mid)]">
+                    Connected as <strong className="text-[var(--text-midnight)]">{user.email}</strong>
+                  </p>
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="btn-brand w-full h-10 rounded-lg text-[13px] font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                  >
+                    {busy && <Loader2 size={14} className="animate-spin" />}
+                    Find My Profile
+                    <ArrowRight size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={logout}
+                    className="w-full h-8 text-[12px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
+                  >
+                    Use a different Google account
+                  </button>
+                </div>
+              ) : IS_GOOGLE_CONFIGURED ? (
+                <div className="space-y-2.5">
+                  <div ref={googleBtnRef} className="flex justify-center min-h-[42px]" />
+                  {(loading || busy) && (
+                    <div className="flex items-center justify-center gap-2 text-[12px] text-[var(--text-mid)]">
+                      <Loader2 size={13} className="animate-spin" />
+                      Connecting...
+                    </div>
+                  )}
+                  <p className="text-[11px] text-center text-[var(--text-subtle)]">
+                    Already linked? Leave register number blank and click Google.
+                  </p>
+                </div>
               ) : (
                 <button
                   type="button"
                   onClick={() => {
                     const msg =
-                      "Add VITE_GOOGLE_CLIENT_ID to frontend/.env and restart Vite to enable Google Sign-In.";
-                    setFeedback({ type: "error", text: msg });
+                      "Add VITE_GOOGLE_CLIENT_ID to frontend/.env and restart Vite.";
+                    setError(msg);
                     toast.error(msg);
                   }}
                   className="w-full h-10 rounded-lg bg-[var(--bg-white)] text-[var(--text-charcoal)] border border-[var(--border-subtle)] hover:bg-[var(--bg-off)] text-[13px] font-medium inline-flex items-center justify-center gap-2.5 transition-colors"
                   style={{ boxShadow: "var(--shadow-card)" }}
                 >
                   <GoogleMark />
-                  Continue with Google
+                  Connect with Google
                 </button>
               )}
-            </>
+            </form>
+          )}
+
+          {step === "confirm" && preview && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-xl bg-[var(--bg-off)] border border-[var(--border-subtle)] space-y-2.5 text-[13px]">
+                <Row label="Name" value={preview.student_name} />
+                <Row label="Register No" value={preview.register_number} mono />
+                <Row label="Department" value={preview.dept} />
+                <Row label="Year" value={`Year ${preview.year || "—"} (${preview.batch})`} />
+                <Row label="Entry" value={preview.entry_type} capitalize />
+                {user?.email && <Row label="Gmail" value={user.email} />}
+              </div>
+
+              {error && (
+                <p className="text-[12px] text-[var(--color-danger)]">{error}</p>
+              )}
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleConfirmLink}
+                className="btn-brand w-full h-10 rounded-lg text-[13px] font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                {busy ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={15} />}
+                Confirm &amp; Link Account
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setPreview(null);
+                  setStep("entry");
+                }}
+                className="w-full h-8 text-[12px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
+              >
+                Not me — go back
+              </button>
+            </div>
+          )}
+
+          {step === "not_found" && (
+            <div className="space-y-4">
+              <div className="p-3.5 rounded-xl bg-[var(--color-warning-soft)] dark:bg-amber-500/10 border border-[var(--color-warning)]/25 flex items-start gap-2.5 text-[12px] text-[var(--color-warning)]">
+                <AlertTriangle size={16} className="shrink-0 mt-0.5" />
+                <span>
+                  <strong className="font-mono">{registerNo.toUpperCase()}</strong> not found.
+                </span>
+              </div>
+
+              <input
+                type="text"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Optional note for admin..."
+                className="input-modern w-full h-9 text-[12px] rounded-lg"
+              />
+
+              {error && <p className="text-[12px] text-[var(--color-danger)]">{error}</p>}
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setStep("entry")}
+                  className="h-9 rounded-lg text-[12px] font-medium bg-[var(--bg-white)] text-[var(--text-charcoal)] border border-[var(--border-subtle)]"
+                >
+                  Retry
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep("manual")}
+                  className="btn-brand h-9 rounded-lg text-[12px] font-semibold"
+                >
+                  Continue Manually
+                </button>
+              </div>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => handleRequest("missing")}
+                className="w-full h-8 text-[12px] font-medium text-[var(--color-brand)] hover:underline"
+              >
+                Request admin link
+              </button>
+            </div>
+          )}
+
+          {step === "already_mapped" && (
+            <div className="space-y-4">
+              <div className="p-3.5 rounded-xl bg-[var(--color-danger-soft)] dark:bg-red-500/15 border border-[var(--color-danger)]/25 flex items-start gap-2.5 text-[12px] text-[var(--color-danger)]">
+                <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                <span>
+                  Already linked to <strong className="font-mono">{maskedEmail}</strong>.
+                </span>
+              </div>
+
+              <input
+                type="text"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Note for admin..."
+                className="input-modern w-full h-9 text-[12px] rounded-lg"
+              />
+
+              {error && <p className="text-[12px] text-[var(--color-danger)]">{error}</p>}
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await logout();
+                    setStep("entry");
+                  }}
+                  className="btn-brand h-9 rounded-lg text-[12px] font-semibold"
+                >
+                  Switch Google
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => handleRequest("dispute")}
+                  className="h-9 rounded-lg text-[12px] font-medium bg-[var(--bg-white)] text-[var(--text-charcoal)] border border-[var(--border-subtle)]"
+                >
+                  Report Issue
+                </button>
+              </div>
+            </div>
+          )}
+
+          {step === "manual" && (
+            <form onSubmit={handleManualSubmit} className="space-y-3.5">
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[11px] font-medium text-[var(--text-mid)] mb-1">Dept</label>
+                  <select
+                    value={dept}
+                    onChange={(e) => setDept(e.target.value)}
+                    className="input-modern w-full h-9 text-[13px] rounded-lg"
+                  >
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="MECH">MECH</option>
+                    <option value="CIVIL">CIVIL</option>
+                    <option value="IT">IT</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium text-[var(--text-mid)] mb-1">Batch</label>
+                  <input
+                    type="number"
+                    min={2019}
+                    max={2035}
+                    value={batch}
+                    onChange={(e) => setBatch(e.target.value)}
+                    className="input-modern w-full h-9 text-[13px] rounded-lg"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[11px] font-medium text-[var(--text-mid)] mb-1">Regulation</label>
+                  <select
+                    value={regulation}
+                    onChange={(e) => setRegulation(e.target.value)}
+                    className="input-modern w-full h-9 text-[13px] rounded-lg"
+                  >
+                    <option value="r24">R2024</option>
+                    <option value="r19">R2019</option>
+                  </select>
+                </div>
+                <label className="flex items-center gap-2 pt-5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={isLateral}
+                    onChange={(e) => setIsLateral(e.target.checked)}
+                    className="w-4 h-4 accent-[var(--color-brand)]"
+                  />
+                  <span className="text-[12px] font-medium text-[var(--text-charcoal)]">Lateral</span>
+                </label>
+              </div>
+
+              {error && <p className="text-[12px] text-[var(--color-danger)]">{error}</p>}
+
+              <div className="flex gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setStep("not_found")}
+                  className="flex-1 h-9 rounded-lg text-[13px] font-medium bg-[var(--bg-white)] text-[var(--text-charcoal)] border border-[var(--border-subtle)]"
+                >
+                  Back
+                </button>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="btn-brand flex-1 h-9 rounded-lg text-[13px] font-semibold"
+                >
+                  Save Profile
+                </button>
+              </div>
+            </form>
           )}
 
           <div className="pt-2 text-center">
@@ -415,6 +630,19 @@ const AuthPage = () => {
     </div>
   );
 };
+
+const Row = ({ label, value, mono = false, capitalize = false }) => (
+  <div className="flex items-center justify-between gap-3">
+    <span className="text-[var(--text-mid)] shrink-0">{label}</span>
+    <span
+      className={`font-semibold text-[var(--text-midnight)] text-right truncate ${
+        mono ? "font-mono" : ""
+      } ${capitalize ? "capitalize" : ""}`}
+    >
+      {value}
+    </span>
+  </div>
+);
 
 const FeaturePill = ({ icon, label }) => (
   <span

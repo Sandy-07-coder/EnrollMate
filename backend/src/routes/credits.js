@@ -6,6 +6,7 @@ import CurriculumRule from "../models/CurriculumRule.js";
 import { requireAuth } from "../middleware/auth.js";
 import { validateBody } from "../middleware/validate.js";
 import { calculateCreditsSummary } from "../utils/creditsCalculator.js";
+import { computeAcademicYear } from "../utils/mask.js";
 
 const router = express.Router();
 router.use(requireAuth);
@@ -13,6 +14,10 @@ router.use(requireAuth);
 const addCourseSchema = z.object({
   sem: z.string().min(1).max(16).transform((s) => s.trim().toLowerCase()),
   course_code: z.string().min(2).max(24).transform((s) => s.trim().toUpperCase()),
+});
+
+const confirmSemSchema = z.object({
+  sem: z.string().min(1).max(16).transform((s) => s.trim().toLowerCase()),
 });
 
 async function loadStudentContext(user) {
@@ -69,6 +74,7 @@ router.get("/summary", async (req, res, next) => {
     const summary = calculateCreditsSummary({
       officialCompleted: ctx.officialCompleted,
       overrides: req.user.course_overrides,
+      confirmedSemesters: req.user.confirmed_semesters || [],
       courses,
       rule,
     });
@@ -81,6 +87,7 @@ router.get("/summary", async (req, res, next) => {
         student_name: ctx.student_name,
         dept: ctx.dept,
         batch: ctx.batch,
+        year: computeAcademicYear(ctx.batch, ctx.entry_type),
         regulation: ctx.regulation,
         entry_type: ctx.entry_type,
       },
@@ -134,6 +141,20 @@ router.delete("/courses/:code", async (req, res, next) => {
 
     await req.user.save();
     return res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post("/confirm-semester", validateBody(confirmSemSchema), async (req, res, next) => {
+  try {
+    const { sem } = req.validated;
+    const current = new Set((req.user.confirmed_semesters || []).map((s) => s.toLowerCase()));
+    current.add(sem);
+    req.user.confirmed_semesters = [...current];
+    req.user.credits_confirmed_at = new Date();
+    await req.user.save();
+    return res.json({ ok: true, confirmed_semesters: req.user.confirmed_semesters });
   } catch (err) {
     next(err);
   }

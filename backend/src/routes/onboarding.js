@@ -5,7 +5,7 @@ import User from "../models/User.js";
 import MappingRequest from "../models/MappingRequest.js";
 import { requireAuth } from "../middleware/auth.js";
 import { validateBody } from "../middleware/validate.js";
-import { maskEmail, maskName, sanitizeUser } from "../utils/mask.js";
+import { maskEmail, computeAcademicYear, sanitizeUser } from "../utils/mask.js";
 
 const router = express.Router();
 router.use(requireAuth);
@@ -49,16 +49,19 @@ router.post("/lookup", validateBody(lookupSchema), async (req, res, next) => {
       });
     }
 
-    // Return masked name until the user confirms/links
+    const resolvedEntry = entry_type || student.entry_type;
+
+    // User is already authenticated via Google — return student details for confirmation
     return res.json({
       status: "available",
       preview: {
         register_number: student.register_number,
-        masked_name: maskName(student.student_name),
+        student_name: student.student_name,
         dept: student.dept,
         batch: student.batch,
+        year: computeAcademicYear(student.batch, resolvedEntry),
         regulation: student.regulation,
-        entry_type: entry_type || student.entry_type,
+        entry_type: resolvedEntry,
       },
     });
   } catch (err) {

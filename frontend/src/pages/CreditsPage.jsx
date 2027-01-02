@@ -10,12 +10,17 @@ import {
   CheckCircle2,
   Loader2,
   LogIn,
+  Trash2,
+  Search,
+  Check,
 } from "lucide-react";
-import { Toaster } from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import OnboardingModal from "../Modals/Onboarding.Modal";
 import EditCompletedCoursesModal from "../Modals/EditCompletedCourses.Modal";
+import { normalizeCatalogRecords } from "../utils/loadCatalogCourses";
+import cseRawCatalog from "../../data/courses.data.json/CSE.json";
 import { useAuthStore } from "../store/authStore";
 import { useCreditsStore } from "../store/creditsStore";
 import { useCourseStore } from "../store/courseStore";
@@ -41,18 +46,21 @@ const CreditsPage = () => {
     loading,
     fetchSummary,
     setPendingCategoryFilter,
+    addCourseOverride,
+    removeCourseOverride,
+    confirmSemester,
   } = useCreditsStore();
   const selectedCourses = useCourseStore((s) => s.selectedCourses);
 
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [openCategory, setOpenCategory] = useState(null);
+  const [skipReview, setSkipReview] = useState(false);
 
   useEffect(() => {
     if (user) fetchSummary();
   }, [user, fetchSummary]);
 
-  // Planned credits per category from current timetable in Phase 1
   const plannedByCat = useMemo(() => {
     const map = {};
     for (const c of selectedCourses || []) {
@@ -73,10 +81,27 @@ const CreditsPage = () => {
     navigate("/home");
   };
 
+  const pendingSemesters = summary?.pending_semesters || [];
+  const showWizard = !skipReview && summary && pendingSemesters.length > 0;
+
   return (
     <main className="min-h-screen flex flex-col bg-[var(--bg-off)] transition-colors duration-200">
       <Header onOpenOnboarding={() => setIsOnboardingOpen(true)} />
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          duration: 3000,
+          style: {
+            marginTop: "56px",
+            background: "var(--bg-white)",
+            color: "var(--text-charcoal)",
+            borderRadius: "10px",
+            boxShadow: "var(--shadow-card)",
+            fontSize: "13px",
+            fontWeight: "500",
+          },
+        }}
+      />
 
       <div className="w-full flex-1 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {!initialized ? (
@@ -95,14 +120,14 @@ const CreditsPage = () => {
               Track your degree credits
             </h1>
             <p className="text-[13px] text-[var(--text-mid)]">
-              Sign in to link your register number and track category-wise credits.
+              Connect your register number with Google to verify and track credits.
             </p>
             <Link
               to="/auth"
               className="btn-brand h-10 px-6 rounded-lg text-[13px] font-semibold inline-flex items-center gap-2"
             >
               <LogIn size={14} />
-              Sign In
+              Connect ID
             </Link>
           </div>
         ) : !linked ? (
@@ -117,7 +142,7 @@ const CreditsPage = () => {
               Link your student ID
             </h1>
             <p className="text-[13px] text-[var(--text-mid)]">
-              Enter your register number or choose your department manually to view credits.
+              Enter your register number or choose your department manually.
             </p>
             <button
               type="button"
@@ -132,6 +157,16 @@ const CreditsPage = () => {
           <div className="flex justify-center py-20">
             <Loader2 size={24} className="animate-spin text-[var(--color-brand)]" />
           </div>
+        ) : showWizard ? (
+          <SemesterConfirmWizard
+            profile={profile}
+            summary={summary}
+            activeSemKey={pendingSemesters[0]}
+            onAdd={addCourseOverride}
+            onRemove={removeCourseOverride}
+            onConfirm={confirmSemester}
+            onSkip={() => setSkipReview(true)}
+          />
         ) : summary ? (
           <div className="space-y-5">
             {/* Top Bar */}
@@ -141,19 +176,32 @@ const CreditsPage = () => {
                   Credits
                 </h1>
                 <p className="text-[12px] text-[var(--text-mid)] mt-0.5">
-                  {profile?.dept} · {profile?.batch} ·{" "}
+                  {profile?.dept}
+                  {profile?.year ? ` · Year ${profile.year}` : ""}
+                  {profile?.batch ? ` (${profile.batch})` : ""} ·{" "}
                   <span className="capitalize">{profile?.entry_type}</span>
                   {profile?.register_number ? ` · ${profile.register_number}` : ""}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsEditModalOpen(true)}
-                className="btn-brand h-9 px-4 rounded-lg text-[13px] font-semibold inline-flex items-center gap-1.5"
-              >
-                <Plus size={14} />
-                Edit Courses
-              </button>
+              <div className="flex items-center gap-2">
+                {pendingSemesters.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSkipReview(false)}
+                    className="h-9 px-3 rounded-lg text-[12px] font-semibold bg-[var(--color-warning-soft)] dark:bg-amber-500/15 text-[var(--color-warning)] border border-[var(--color-warning)]/25"
+                  >
+                    Confirm {pendingSemesters.length} sem
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsEditModalOpen(true)}
+                  className="btn-brand h-9 px-4 rounded-lg text-[13px] font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Plus size={14} />
+                  Edit Courses
+                </button>
+              </div>
             </div>
 
             {/* KPI Strip */}
@@ -342,6 +390,228 @@ const CreditsPage = () => {
 
       <Footer />
     </main>
+  );
+};
+
+/* ─── Semester-by-Semester Confirmation Wizard ─── */
+
+const SemesterConfirmWizard = ({
+  profile,
+  summary,
+  activeSemKey,
+  onAdd,
+  onRemove,
+  onConfirm,
+  onSkip,
+}) => {
+  const [query, setQuery] = useState("");
+  const [showAdd, setShowAdd] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const catalog = useMemo(() => normalizeCatalogRecords(cseRawCatalog), []);
+  const activeSem = summary.semesters.find((s) => s.sem === activeSemKey) || {
+    sem: activeSemKey,
+    courses: [],
+    credits: 0,
+  };
+
+  const completedSet = useMemo(
+    () => new Set((summary.completed_codes || []).map((c) => String(c).toUpperCase())),
+    [summary.completed_codes]
+  );
+
+  const suggestions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = q
+      ? catalog.filter(
+          (c) =>
+            c.displayName.toLowerCase().includes(q) ||
+            (c.courseCode && c.courseCode.toLowerCase().includes(q)) ||
+            (c.code_19 && c.code_19.toLowerCase().includes(q)) ||
+            (c.code_24 && c.code_24.toLowerCase().includes(q))
+        )
+      : catalog;
+    return list.slice(0, 12);
+  }, [catalog, query]);
+
+  const handleConfirm = async () => {
+    setBusy(true);
+    const res = await onConfirm(activeSem.sem);
+    setBusy(false);
+    if (res.ok) {
+      toast.success(`${activeSem.sem.replace("sem", "Sem ")} confirmed!`);
+      setShowAdd(false);
+      setQuery("");
+    } else {
+      toast.error(res.error);
+    }
+  };
+
+  const handleAdd = async (c) => {
+    const code = c.code_24 || c.code_19 || c.courseCode;
+    const res = await onAdd(activeSem.sem, code);
+    if (res.ok) toast.success("Added");
+    else toast.error(res.error);
+  };
+
+  const handleRemove = async (code) => {
+    const res = await onRemove(code);
+    if (res.ok) toast.success("Removed");
+    else toast.error(res.error);
+  };
+
+  const semLabel = activeSem.sem.replace("sem", "Semester ");
+
+  return (
+    <div className="max-w-2xl mx-auto space-y-5">
+      {/* Semester Progress Pills */}
+      <div className="flex flex-wrap items-center gap-2">
+        {summary.semesters.map((s) => {
+          const isCurrent = s.sem === activeSem.sem;
+          return (
+            <span
+              key={s.sem}
+              className={`h-8 px-3 rounded-full text-[12px] font-semibold inline-flex items-center gap-1.5 ${
+                s.confirmed
+                  ? "bg-[var(--color-success-soft)] dark:bg-green-500/15 text-[var(--color-success)]"
+                  : isCurrent
+                  ? "bg-[var(--color-brand)] text-white"
+                  : "bg-[var(--bg-white)] text-[var(--text-mid)] border border-[var(--border-subtle)]"
+              }`}
+            >
+              {s.confirmed && <Check size={12} strokeWidth={3} />}
+              {s.sem.replace("sem", "Sem ")}
+            </span>
+          );
+        })}
+      </div>
+
+      {/* Main Review Card */}
+      <div
+        className="bg-[var(--bg-white)] rounded-2xl overflow-hidden"
+        style={{ boxShadow: "var(--shadow-card)" }}
+      >
+        <div className="px-6 py-5 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="font-display text-[20px] font-bold text-[var(--text-midnight)]">
+              Confirm {semLabel}
+            </h1>
+            <p className="text-[12px] text-[var(--text-mid)] mt-0.5">
+              {profile?.dept}
+              {profile?.year ? ` · Year ${profile.year}` : ""} · {activeSem.courses.length} courses · {activeSem.credits} cr
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowAdd((v) => !v)}
+            className="h-8 px-3 rounded-lg text-[12px] font-semibold bg-[var(--bg-off)] text-[var(--text-charcoal)] border border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1"
+          >
+            <Plus size={13} />
+            Add missing
+          </button>
+        </div>
+
+        {/* Inline Add Search */}
+        {showAdd && (
+          <div className="px-6 py-4 bg-[var(--bg-off)] border-b border-[var(--border-hairline)] space-y-2.5">
+            <div className="relative">
+              <Search size={14} className="text-[var(--text-subtle)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search department courses..."
+                className="input-modern w-full h-9 pl-9 pr-3 text-[13px] rounded-lg"
+                autoFocus
+              />
+            </div>
+            <div className="max-h-52 overflow-y-auto space-y-1.5">
+              {suggestions.map((c) => {
+                const code = c.code_24 || c.code_19 || c.courseCode;
+                const done =
+                  completedSet.has(c.courseCode) ||
+                  (c.code_19 && completedSet.has(c.code_19)) ||
+                  (c.code_24 && completedSet.has(c.code_24));
+                return (
+                  <div
+                    key={`${code}|${c.displayName}`}
+                    className="p-2.5 rounded-lg bg-[var(--bg-white)] border border-[var(--border-subtle)] flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-semibold text-[var(--text-midnight)] truncate">
+                        {c.displayName}
+                      </p>
+                      <p className="text-[10px] font-mono text-[var(--text-mid)]">
+                        {code} · {c.category} · {c.credits} cr
+                      </p>
+                    </div>
+                    {done ? (
+                      <span className="text-[10px] font-bold text-[var(--color-success)]">Added</span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleAdd(c)}
+                        className="h-7 px-2.5 rounded-md bg-[var(--bg-subtle)] hover:bg-[var(--color-brand)] hover:text-white text-[11px] font-semibold transition-colors"
+                      >
+                        + Add
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Courses in Active Semester */}
+        <div className="p-5 sm:p-6 space-y-2">
+          {activeSem.courses.map((c) => (
+            <div
+              key={c.course_code}
+              className="p-3.5 rounded-xl bg-[var(--bg-off)] border border-[var(--border-subtle)] flex items-center justify-between gap-3"
+            >
+              <div className="min-w-0">
+                <p className="text-[13px] font-bold text-[var(--text-midnight)] truncate">
+                  {c.course_name}
+                </p>
+                <p className="text-[11px] font-mono text-[var(--text-mid)] mt-0.5">
+                  {c.course_code} · {c.category} · {c.credits} cr
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleRemove(c.course_code)}
+                className="p-1.5 rounded-lg text-[var(--text-subtle)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] dark:hover:bg-red-500/15 transition-colors shrink-0"
+                aria-label={`Remove ${c.course_name}`}
+              >
+                <Trash2 size={14} />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer Actions */}
+        <div className="px-6 py-4 bg-[var(--bg-off)] border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onSkip}
+            className="text-[12px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
+          >
+            Skip to dashboard
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={handleConfirm}
+            className="btn-brand h-10 px-5 rounded-lg text-[13px] font-semibold inline-flex items-center gap-2 disabled:opacity-50"
+          >
+            {busy ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={15} />}
+            Confirm {semLabel}
+            <ArrowRight size={14} />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 };
 

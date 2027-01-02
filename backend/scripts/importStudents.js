@@ -46,6 +46,23 @@ async function run() {
     const entryType =
       raw.entry_type === "lateral" || raw.lateral_entry === true ? "lateral" : "regular";
 
+    // admission_year stores the 4-digit year (e.g. 2026).
+    // batch (1 or 2) stores the SBC / FC track group.
+    const rawYear = Number(raw.admission_year ?? raw.admissionYear);
+    const rawBatch = Number(raw.batch);
+    const admissionYear =
+      Number.isInteger(rawYear) && rawYear >= 2000 && rawYear <= 2100
+        ? rawYear
+        : Number.isInteger(rawBatch) && rawBatch >= 2000 && rawBatch <= 2100
+        ? rawBatch
+        : defaultBatch;
+    const batchGroup =
+      rawBatch === 1 || rawBatch === 2
+        ? rawBatch
+        : raw.batch_group === 1 || raw.batch_group === 2
+        ? raw.batch_group
+        : null;
+
     ops.push({
       updateOne: {
         filter: { register_number: regNo },
@@ -55,7 +72,8 @@ async function run() {
             student_name: name,
             college_email: raw.college_email ? String(raw.college_email).trim().toLowerCase() : null,
             dept,
-            batch: Number(raw.batch) || defaultBatch,
+            batch: admissionYear,
+            batch_group: batchGroup,
             regulation: raw.regulation === "r19" ? "r19" : defaultRegulation,
             entry_type: entryType,
             completed_courses: normalizeCompleted(raw.completed_courses),

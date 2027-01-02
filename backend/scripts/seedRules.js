@@ -1,49 +1,20 @@
+import fs from "node:fs";
+import path from "node:path";
 import "dotenv/config";
 import { connectDB } from "../src/config/db.js";
 import CurriculumRule from "../src/models/CurriculumRule.js";
 
-// TODO: Replace placeholder credit thresholds with official college regular & lateral values.
-// Category codes match frontend/data/courses.data.json/CSE.json: HS, BS, ES, PC, PE, OE, EEC, MC.
-const SEED_RULES = [
-  {
-    dept: "CSE",
-    regulation: "r24",
-    batch_from: 2024,
-    entry_type: "regular",
-    total_required_credits: 160,
-    categories: [
-      { code: "HS", label: "Humanities & Social Sciences", required_credits: 12 },
-      { code: "BS", label: "Basic Sciences", required_credits: 24 },
-      { code: "ES", label: "Engineering Sciences", required_credits: 24 },
-      { code: "PC", label: "Professional Core", required_credits: 54 },
-      { code: "PE", label: "Professional Electives", required_credits: 18 },
-      { code: "OE", label: "Open Electives", required_credits: 12 },
-      { code: "EEC", label: "Employability Enhancement", required_credits: 16 },
-      { code: "MC", label: "Mandatory Courses", required_credits: 0 },
-    ],
-  },
-  {
-    dept: "CSE",
-    regulation: "r24",
-    batch_from: 2024,
-    entry_type: "lateral",
-    total_required_credits: 120,
-    categories: [
-      { code: "HS", label: "Humanities & Social Sciences", required_credits: 8 },
-      { code: "BS", label: "Basic Sciences", required_credits: 12 },
-      { code: "ES", label: "Engineering Sciences", required_credits: 12 },
-      { code: "PC", label: "Professional Core", required_credits: 44 },
-      { code: "PE", label: "Professional Electives", required_credits: 18 },
-      { code: "OE", label: "Open Electives", required_credits: 12 },
-      { code: "EEC", label: "Employability Enhancement", required_credits: 14 },
-      { code: "MC", label: "Mandatory Courses", required_credits: 0 },
-    ],
-  },
-];
+const filePath = process.argv[2] || path.resolve("./data/curriculum_rules/CSE.json");
 
 async function run() {
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Curriculum rules file not found: ${filePath}`);
+  }
+
+  const rules = JSON.parse(fs.readFileSync(filePath, "utf8"));
   await connectDB();
-  for (const rule of SEED_RULES) {
+
+  for (const rule of rules) {
     await CurriculumRule.updateOne(
       {
         dept: rule.dept,
@@ -55,7 +26,8 @@ async function run() {
       { upsert: true }
     );
   }
-  console.log(`Seeded ${SEED_RULES.length} curriculum rule sets`);
+
+  console.log(`Seeded ${rules.length} curriculum rule set(s) from ${filePath}`);
   process.exit(0);
 }
 

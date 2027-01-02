@@ -1,0 +1,36 @@
+[
+  {
+    "dept": "CSE",
+    "regulation": "r24",
+    "batch_from": 2024,
+    "entry_type": "regular",
+    "total_required_credits": 166,
+    "categories": [
+      { "code": "HS", "label": "Humanities & Social Sciences", "required_credits": 13 },
+      { "code": "BS", "label": "Basic Sciences", "required_credits": 25 },
+      { "code": "ES", "label": "Engineering Sciences", "required_credits": 25 },
+      { "code": "PC", "label": "Professional Core", "required_credits": 56 },
+      { "code": "PE", "label": "Professional Electives", "required_credits": 16 },
+      { "code": "OE", "label": "Open Electives", "required_credits": 12 },
+      { "code": "EEC", "label": "Employability Enhancement", "required_credits": 16 },
+      { "code": "MC", "label": "Mandatory Courses", "required_credits": 3 }
+    ]
+  },
+  {
+    "dept": "CSE",
+    "regulation": "r24",
+    "batch_from": 2024,
+    "entry_type": "lateral",
+    "total_required_credits": 128,
+    "categories": [
+      { "code": "HS", "label": "Humanities & Social Sciences", "required_credits": 3 },
+      { "code": "BS", "label": "Basic Sciences", "required_credits": 10 },
+      { "code": "ES", "label": "Engineering Sciences", "required_credits": 12 },
+      { "code": "PC", "label": "Professional Core", "required_credits": 56 },
+      { "code": "PE", "label": "Professional Electives", "required_credits": 16 },
+      { "code": "OE", "label": "Open Electives", "required_credits": 12 },
+      { "code": "EEC", "label": "Employability Enhancement", "required_credits": 16 },
+      { "code": "MC", "label": "Mandatory Courses", "required_credits": 3 }
+    ]
+  }
+]

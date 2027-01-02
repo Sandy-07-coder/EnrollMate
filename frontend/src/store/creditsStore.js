@@ -50,6 +50,16 @@ export const useCreditsStore = create((set, get) => ({
     }
   },
 
+  confirmSemester: async (sem) => {
+    try {
+      await api.post("/credits/confirm-semester", { sem });
+      await get().fetchSummary();
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: getApiError(err, "Could not confirm semester") };
+    }
+  },
+
   resetCredits: () =>
     set({
       linked: false,

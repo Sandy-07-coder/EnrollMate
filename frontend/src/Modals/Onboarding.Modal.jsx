@@ -198,11 +198,11 @@ const OnboardingModal = ({ onClose, onCompleted }) => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--text-mid)]">Name</span>
-                  <span className="font-semibold text-[var(--text-midnight)]">{preview.masked_name}</span>
+                  <span className="font-semibold text-[var(--text-midnight)]">{preview.student_name}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[var(--text-mid)]">Dept / Batch</span>
-                  <span className="font-semibold text-[var(--text-midnight)]">{preview.dept} · {preview.batch}</span>
+                  <span className="text-[var(--text-mid)]">Year / Dept</span>
+                  <span className="font-semibold text-[var(--text-midnight)]">Year {preview.year || "—"} · {preview.dept}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--text-mid)]">Entry</span>

@@ -17,18 +17,30 @@ export function maskName(name) {
     .join(" ");
 }
 
+export function computeAcademicYear(batch, entryType = "regular") {
+  const num = Number(batch);
+  if (!Number.isFinite(num)) return null;
+  const now = new Date();
+  // Academic year rolls over around July
+  const academicStartYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  const rawYear = academicStartYear - num + 1 + (entryType === "lateral" ? 1 : 0);
+  const clamped = Math.max(1, Math.min(4, rawYear));
+  const labels = { 1: "I", 2: "II", 3: "III", 4: "IV" };
+  return labels[clamped];
+}
+
 export function sanitizeUser(user) {
   if (!user) return null;
   return {
     id: String(user._id),
     email: user.email,
-    auth_providers: user.auth_providers || [],
-    email_verified: Boolean(user.email_verified),
     role: user.role || "student",
     register_number: user.register_number || null,
     entry_type: user.entry_type || null,
     verification_status: user.verification_status || "unmapped",
     confirmed_at: user.confirmed_at || null,
+    confirmed_semesters: Array.isArray(user.confirmed_semesters) ? user.confirmed_semesters : [],
+    credits_confirmed_at: user.credits_confirmed_at || null,
     manual_profile: user.manual_profile
       ? {
           dept: user.manual_profile.dept || null,

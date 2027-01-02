@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const overrideAddedSchema = new mongoose.Schema(
   {
-    sem: { type: String, required: true, trim: true },
+    sem: { type: String, required: true, trim: true, lowercase: true },
     course_code: { type: String, required: true, uppercase: true, trim: true },
   },
   { _id: false }
@@ -17,23 +17,10 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-    password_hash: {
-      type: String,
-      default: null,
-      select: false,
-    },
-    auth_providers: {
-      type: [String],
-      enum: ["local", "google"],
-      default: ["local"],
-    },
     google_id: {
       type: String,
-      default: null,
-    },
-    email_verified: {
-      type: Boolean,
-      default: false,
+      required: true,
+      unique: true,
     },
     role: {
       type: String,
@@ -41,7 +28,7 @@ const userSchema = new mongoose.Schema(
       default: "student",
     },
 
-    // Student mapping (nullable so users can skip onboarding)
+    // Student mapping (nullable so returning users / skipped onboarding stay safe)
     register_number: {
       type: String,
       default: null,
@@ -59,6 +46,16 @@ const userSchema = new mongoose.Schema(
       default: "unmapped",
     },
     confirmed_at: {
+      type: Date,
+      default: null,
+    },
+
+    // Semester-by-semester completion confirmations (e.g., ["sem1", "sem2"])
+    confirmed_semesters: {
+      type: [String],
+      default: [],
+    },
+    credits_confirmed_at: {
       type: Date,
       default: null,
     },
@@ -84,11 +81,6 @@ const userSchema = new mongoose.Schema(
     last_login_at: { type: Date, default: null },
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } }
-);
-
-userSchema.index(
-  { google_id: 1 },
-  { unique: true, partialFilterExpression: { google_id: { $type: "string" } } }
 );
 
 userSchema.index(

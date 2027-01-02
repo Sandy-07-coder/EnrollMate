@@ -35,11 +35,13 @@ export function buildCourseLookup(courses = []) {
 export function calculateCreditsSummary({
   officialCompleted = {},
   overrides = { added: [], removed: [] },
+  confirmedSemesters = [],
   courses = [],
   rule = null,
 }) {
   const lookup = buildCourseLookup(courses);
   const removedSet = new Set((overrides?.removed || []).map(normCode).filter(Boolean));
+  const confirmedSet = new Set((confirmedSemesters || []).map((s) => String(s).trim().toLowerCase()));
   const rawSemMap = toPlainMap(officialCompleted);
 
   // Merge official + student added overrides into semester buckets
@@ -105,6 +107,7 @@ export function calculateCreditsSummary({
       sem,
       credits: semCredits,
       count: semCourses.length,
+      confirmed: confirmedSet.has(sem.toLowerCase()),
       courses: semCourses,
     });
   }
@@ -160,6 +163,10 @@ export function calculateCreditsSummary({
   const categoriesDone = categories.filter((c) => c.required > 0 && c.done).length;
   const totalRuleCategories = categories.filter((c) => c.required > 0).length;
 
+  const pendingSemesters = semesters
+    .filter((s) => !s.confirmed && s.courses.length > 0)
+    .map((s) => s.sem);
+
   return {
     total_completed_credits: totalCompleted,
     total_required_credits: totalRequired,
@@ -170,6 +177,8 @@ export function calculateCreditsSummary({
     total_categories: totalRuleCategories,
     categories,
     semesters,
+    confirmed_semesters: [...confirmedSet],
+    pending_semesters: pendingSemesters,
     completed_codes: [...seenCanonical],
     unknown_codes: unknownCodes,
   };

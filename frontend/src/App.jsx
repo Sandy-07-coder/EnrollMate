@@ -4,8 +4,6 @@ import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import LandingPage from "./pages/LandingPage";
 import AuthPage from "./pages/AuthPage";
-import VerifyEmailPage from "./pages/VerifyEmailPage";
-import ResetPasswordPage from "./pages/ResetPasswordPage";
 import CreditsPage from "./pages/CreditsPage";
 import AdminPage from "./pages/AdminPage";
 import { useCourseStore } from "./store/courseStore";
@@ -39,8 +37,6 @@ function App() {
         <Route path="/home" element={<HomePage />} />
         <Route path="/credits" element={<CreditsPage />} />
         <Route path="/auth" element={<AuthPage />} />
-        <Route path="/verify-email" element={<VerifyEmailPage />} />
-        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/" element={<LandingPage />} />
       </Routes>
