@@ -234,7 +234,7 @@ const AuthPage = () => {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] bg-[var(--bg-white)] transition-colors duration-200">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] bg-[var(--bg-white)] transition-colors duration-200">
       <Toaster
         position="top-center"
         toastOptions={{
@@ -251,7 +251,7 @@ const AuthPage = () => {
       />
 
       {/* Left — Showcase Panel (Laptop / Desktop) */}
-      <div className="hidden lg:flex flex-col justify-between p-10 xl:p-14 bg-[var(--bg-off)] border-r border-[var(--border-hairline)]">
+      <div className="hidden lg:flex flex-col justify-between p-8 xl:p-12 bg-[var(--bg-off)] border-r border-[var(--border-hairline)]">
         <Link to="/" className="inline-flex items-center gap-2.5 w-fit hover:opacity-80 transition-opacity">
           <img src="/logo-transparent.png" alt="EnrollMate" className="h-10 w-10 object-contain" />
           <span className="font-display text-[17px] font-bold text-[var(--text-midnight)] tracking-tight">
@@ -259,30 +259,33 @@ const AuthPage = () => {
           </span>
         </Link>
 
-        <div className="space-y-8 my-auto max-w-xl">
-          <div>
-            <h1 className="font-display text-[36px] xl:text-[42px] font-bold text-[var(--text-midnight)] leading-[1.08] tracking-[-0.03em] mb-3">
-              Plan smarter.
-              <br />
+        <div className="w-full max-w-[600px] mx-auto my-auto py-6 flex flex-col gap-6">
+          <div className="space-y-3">
+            <h1 className="font-display text-[32px] xl:text-[38px] font-bold text-[var(--text-midnight)] leading-[1.08] tracking-[-0.03em]">
               Track every credit.
+              <br />
+              Plan smarter.
             </h1>
-            <div className="flex flex-wrap gap-3 mt-5">
+            <p className="text-[14px] text-[var(--text-mid)] leading-relaxed max-w-lg">
+              Link your student ID once to view completed credits by category, save reusable lists, and build conflict-free schedules.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <FeaturePill icon={<PieChart size={14} className="text-[var(--color-brand)]" />} label="Credit tracking" />
               <FeaturePill icon={<CalendarDays size={14} className="text-[var(--color-brand)]" />} label="Conflict-free schedules" />
-              <FeaturePill icon={<PieChart size={14} className="text-[var(--color-brand)]" />} label="Category credit tracking" />
-              <FeaturePill icon={<Bookmark size={14} className="text-[var(--color-brand)]" />} label="Cloud-synced lists" />
+              <FeaturePill icon={<Bookmark size={14} className="text-[var(--color-brand)]" />} label="Saved lists" />
             </div>
           </div>
 
           <div
-            className="rounded-2xl bg-[var(--bg-white)] p-2.5"
+            className="w-full rounded-2xl bg-[var(--bg-white)] p-2"
             style={{ boxShadow: "var(--shadow-modal)" }}
           >
-            <div className="rounded-xl overflow-hidden bg-white">
+            <div className="rounded-xl overflow-hidden bg-[var(--bg-off)]">
               <img
-                src="/timetable-preview.png"
-                alt="EnrollMate timetable preview"
-                width={898}
-                height={505}
+                src="/credits-preview.png"
+                alt="EnrollMate credits dashboard showing completed credits, credit share donut chart, and category-wise progress bars"
+                width={1484}
+                height={895}
                 className="w-full h-auto block"
               />
             </div>
