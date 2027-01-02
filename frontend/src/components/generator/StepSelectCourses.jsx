@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Search,
   X,
@@ -16,6 +16,7 @@ import {
 import toast from "react-hot-toast";
 import { useCourseStore } from "../../store/courseStore";
 import { useListStore } from "../../store/listStore";
+import { useCreditsStore } from "../../store/creditsStore";
 import { checkFeasibility } from "../../utils/generateTimetables";
 import { normalizeCatalogRecords } from "../../utils/loadCatalogCourses";
 import cseRawCatalog from "../../../data/courses.data.json/CSE.json";
@@ -45,6 +46,14 @@ const StepSelectCourses = ({ onApplyList, onOpenLists, onOpenPasteData }) => {
   const [manualName, setManualName] = useState("");
   const [manualCode, setManualCode] = useState("");
   const [showManualAdd, setShowManualAdd] = useState(false);
+  const { pendingCategoryFilter, setPendingCategoryFilter } = useCreditsStore();
+
+  useEffect(() => {
+    if (pendingCategoryFilter) {
+      setQuery(pendingCategoryFilter);
+      setPendingCategoryFilter(null);
+    }
+  }, [pendingCategoryFilter, setPendingCategoryFilter]);
 
   const catalog = useMemo(() => normalizeCatalogRecords(cseRawCatalog), []);
   const isPreloadBuilder = Boolean(draftList);

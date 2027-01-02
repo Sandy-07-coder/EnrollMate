@@ -6,10 +6,12 @@ import { showDuplicateToast } from "../utils/toasts/duplicate.toast";
 import { showSameSubjectToast } from "../utils/toasts/sameSubject.toast";
 import { showSuccessToast } from "../utils/toasts/success.toast";
 import hasConflict from "../utils/hasConflict";
-import { Search, X, SlidersHorizontal, Check, AlertCircle, Sun, Moon, RefreshCw, ArrowLeft, Bookmark } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Search, X, SlidersHorizontal, Check, AlertCircle, Sun, Moon, RefreshCw, ArrowLeft, Bookmark, LogIn, LogOut, Shield, GraduationCap, PieChart } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useThemeStore } from "../store/themeStore";
 import { useListStore } from "../store/listStore";
+import { useAuthStore } from "../store/authStore";
+import { useCreditsStore } from "../store/creditsStore";
 
 const Header = ({
   openConflictModal,
@@ -17,15 +19,25 @@ const Header = ({
   setIsFilterModalOpen,
   onOpenLists,
   onOpenPasteData,
+  onOpenOnboarding,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const searchRef = useRef(null);
   const inputRef = useRef(null);
+  const menuRef = useRef(null);
   
   const { isDarkMode, toggleTheme } = useThemeStore();
   const savedListsCount = useListStore((state) => state.savedLists.length);
+  const { user, logout } = useAuthStore();
+  const resetCredits = useCreditsStore((state) => state.resetCredits);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isOnHome = location.pathname === "/home";
+  const isOnCredits = location.pathname === "/credits";
 
   const {
     searchedCourses,
@@ -47,6 +59,9 @@ const Header = ({
     const handleClickOutside = (event) => {
       if (searchRef.current && !searchRef.current.contains(event.target)) {
         setIsSearchOpen(false);
+      }
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -117,16 +132,41 @@ const Header = ({
       style={{ boxShadow: "var(--shadow-ring)" }}
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 shrink-0 hover:opacity-80 transition-opacity">
-          <img src={logo} alt="EnrollMate" className="h-12 w-12 object-contain bg-transparent" />
-          <span className="font-display text-[15px] font-bold text-[var(--text-charcoal)] tracking-tight hidden sm:block">
-            EnrollMate
-          </span>
-        </Link>
+        {/* Logo + Enroll/Credits Switcher */}
+        <div className="flex items-center gap-3 shrink-0">
+          <Link to="/" className="flex items-center gap-2 shrink-0 hover:opacity-80 transition-opacity">
+            <img src={logo} alt="EnrollMate" className="h-12 w-12 object-contain bg-transparent" />
+            <span className="font-display text-[15px] font-bold text-[var(--text-charcoal)] tracking-tight hidden sm:block">
+              EnrollMate
+            </span>
+          </Link>
 
-        {/* Desktop Search (Manual mode only) */}
-        {mode === "manual" && (
+          <div className="inline-flex p-0.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
+            <Link
+              to="/home"
+              className={`h-7 px-2.5 rounded-md text-[12px] font-semibold inline-flex items-center transition-all ${
+                isOnHome
+                  ? "bg-[var(--bg-white)] text-[var(--text-midnight)] shadow-sm"
+                  : "text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
+              }`}
+            >
+              Enroll
+            </Link>
+            <Link
+              to="/credits"
+              className={`h-7 px-2.5 rounded-md text-[12px] font-semibold inline-flex items-center transition-all ${
+                isOnCredits
+                  ? "bg-[var(--bg-white)] text-[var(--text-midnight)] shadow-sm"
+                  : "text-[var(--text-mid)] hover:text-[var(--text-charcoal)]"
+              }`}
+            >
+              Credits
+            </Link>
+          </div>
+        </div>
+
+        {/* Desktop Search (Manual mode on /home only) */}
+        {isOnHome && mode === "manual" && (
           <div className="hidden md:flex flex-1 max-w-lg" ref={searchRef}>
             <div className="relative w-full">
               <div className="relative">
@@ -178,7 +218,7 @@ const Header = ({
         )}
 
         <div className="flex items-center gap-1.5">
-          {mode === "manual" && (
+          {isOnHome && mode === "manual" && (
             <button
               type="button"
               onClick={() => setMode("wizard")}
@@ -190,7 +230,7 @@ const Header = ({
             </button>
           )}
 
-          {mode === "manual" && (
+          {isOnHome && mode === "manual" && (
             <button
               type="button"
               onClick={() => setIsFilterModalOpen(!isFilterModalOpen)}
@@ -202,32 +242,36 @@ const Header = ({
             </button>
           )}
 
-          {/* Saved Lists */}
-          <button
-            type="button"
-            onClick={onOpenLists}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] transition-all"
-            title="Saved lists"
-          >
-            <Bookmark size={14} />
-            <span className="hidden sm:inline">Lists</span>
-            {savedListsCount > 0 && (
-              <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--color-brand)] text-white text-[10px] font-bold inline-flex items-center justify-center tabular-nums">
-                {savedListsCount}
-              </span>
-            )}
-          </button>
+          {/* Saved Lists (on /home) */}
+          {isOnHome && onOpenLists && (
+            <button
+              type="button"
+              onClick={onOpenLists}
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] transition-all"
+              title="Saved lists"
+            >
+              <Bookmark size={14} />
+              <span className="hidden sm:inline">Lists</span>
+              {savedListsCount > 0 && (
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--color-brand)] text-white text-[10px] font-bold inline-flex items-center justify-center tabular-nums">
+                  {savedListsCount}
+                </span>
+              )}
+            </button>
+          )}
 
-          {/* Change Data */}
-          <button
-            type="button"
-            onClick={onOpenPasteData}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] transition-all"
-            title="Change course data"
-          >
-            <RefreshCw size={14} />
-            <span className="hidden sm:inline">Change Data</span>
-          </button>
+          {/* Change Data (on /home) */}
+          {isOnHome && onOpenPasteData && (
+            <button
+              type="button"
+              onClick={onOpenPasteData}
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] transition-all"
+              title="Change course data"
+            >
+              <RefreshCw size={14} />
+              <span className="hidden md:inline">Change Data</span>
+            </button>
+          )}
 
           {/* Theme Toggle */}
           <button
@@ -239,8 +283,89 @@ const Header = ({
             {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          {/* Mobile Search Toggle (Manual mode only) */}
-          {mode === "manual" && (
+          {/* Auth / Avatar */}
+          {user ? (
+            <div className="relative" ref={menuRef}>
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen((v) => !v)}
+                className="h-8 w-8 rounded-full bg-[var(--color-brand)] text-white text-[12px] font-bold flex items-center justify-center uppercase hover:opacity-90 transition-opacity"
+                aria-label="Account menu"
+              >
+                {user.email?.[0] || "U"}
+              </button>
+              {isMenuOpen && (
+                <div
+                  className="absolute right-0 top-full mt-2 w-52 bg-[var(--bg-white)] rounded-xl py-1.5 z-50 border border-[var(--border-subtle)]"
+                  style={{ boxShadow: "var(--shadow-modal)" }}
+                >
+                  <div className="px-3.5 py-2 border-b border-[var(--border-hairline)]">
+                    <p className="text-[12px] font-semibold text-[var(--text-midnight)] truncate">
+                      {user.email}
+                    </p>
+                    <p className="text-[10px] text-[var(--text-mid)] capitalize">
+                      {user.register_number || user.verification_status}
+                    </p>
+                  </div>
+                  <Link
+                    to="/credits"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="w-full px-3.5 py-2 text-[12px] font-medium text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] flex items-center gap-2"
+                  >
+                    <PieChart size={13} />
+                    Credits
+                  </Link>
+                  {user.verification_status === "unmapped" && onOpenOnboarding && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        onOpenOnboarding();
+                      }}
+                      className="w-full px-3.5 py-2 text-[12px] font-medium text-[var(--color-brand)] hover:bg-[var(--bg-off)] flex items-center gap-2 text-left"
+                    >
+                      <GraduationCap size={13} />
+                      Link Student ID
+                    </button>
+                  )}
+                  {user.role === "admin" && (
+                    <Link
+                      to="/admin"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="w-full px-3.5 py-2 text-[12px] font-medium text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] flex items-center gap-2"
+                    >
+                      <Shield size={13} />
+                      Admin Queue
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setIsMenuOpen(false);
+                      await logout();
+                      resetCredits();
+                      navigate("/home");
+                    }}
+                    className="w-full px-3.5 py-2 text-[12px] font-medium text-[var(--color-danger)] hover:bg-[var(--bg-off)] flex items-center gap-2 text-left border-t border-[var(--border-hairline)] mt-1"
+                  >
+                    <LogOut size={13} />
+                    Sign Out
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link
+              to="/auth"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[12px] font-semibold bg-[var(--bg-white)] text-[var(--text-charcoal)] border border-[var(--border-subtle)] hover:bg-[var(--bg-off)] transition-colors"
+            >
+              <LogIn size={13} />
+              <span className="hidden sm:inline">Sign In</span>
+            </Link>
+          )}
+
+          {/* Mobile Search Toggle (Manual mode on /home only) */}
+          {isOnHome && mode === "manual" && (
             <button
               type="button"
               onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
