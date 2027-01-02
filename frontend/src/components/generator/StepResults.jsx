@@ -11,12 +11,13 @@ import {
   User,
   Sparkles,
   Wrench,
+  Bookmark,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import TimeTable from "../TimeTable";
 import { useCourseStore } from "../../store/courseStore";
 
-const StepResults = ({ onDownloadOption }) => {
+const StepResults = ({ onDownloadOption, onOpenSaveList }) => {
   const {
     generatedOptions,
     generatorFeasibility,
@@ -292,6 +293,14 @@ const StepResults = ({ onDownloadOption }) => {
               >
                 <Download size={14} />
                 Download
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenSaveList("live")}
+                className="w-full h-8 rounded-lg text-[12px] font-medium text-[var(--text-charcoal)] border border-[var(--border-subtle)] bg-[var(--bg-white)] hover:bg-[var(--bg-subtle)] transition-colors inline-flex items-center justify-center gap-1.5"
+              >
+                <Bookmark size={12} />
+                Save List
               </button>
               <div className="grid grid-cols-2 gap-2 pt-0.5">
                 <button
