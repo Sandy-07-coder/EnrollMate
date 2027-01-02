@@ -1,7 +1,8 @@
 function cleanCode(val) {
   if (val == null) return null;
   const str = String(val).trim().toUpperCase();
-  return str.length > 0 ? str : null;
+  if (!str || str === "NA" || str === "N/A" || str === "-") return null;
+  return str;
 }
 
 export function normalizeCatalogRecords(records) {

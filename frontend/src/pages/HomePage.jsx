@@ -14,8 +14,10 @@ import SavedListsModal from "../Modals/SavedLists.Modal";
 import SaveListModal from "../Modals/SaveList.Modal";
 import ApplyListReviewModal from "../Modals/ApplyListReview.Modal";
 import PasteDataModal from "../Modals/PasteDataModal";
+import OnboardingModal from "../Modals/Onboarding.Modal";
 import { useCourseStore } from "../store/courseStore";
 import { useListStore, buildSnapshotFromCourseStore } from "../store/listStore";
+import { useCreditsStore } from "../store/creditsStore";
 import { matchListToCourses } from "../utils/matchListToCourses";
 import Footer from "../components/Footer";
 
@@ -48,8 +50,10 @@ const HomePage = () => {
   const [downloadCoursesOverride, setDownloadCoursesOverride] = useState(null);
   const [isSavedListsOpen, setIsSavedListsOpen] = useState(false);
   const [isPasteModalOpen, setIsPasteModalOpen] = useState(false);
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [saveModalMode, setSaveModalMode] = useState(null); // null | 'live' | 'newDraft'
   const [pendingApply, setPendingApply] = useState(null); // { list, matchResult }
+  const fetchSummary = useCreditsStore((s) => s.fetchSummary);
 
   const openConflictModal = (conflicts) => {
     setConflictData(conflicts);
@@ -162,6 +166,7 @@ const HomePage = () => {
         setIsFilterModalOpen={setIsFilterModalOpen}
         onOpenLists={() => setIsSavedListsOpen(true)}
         onOpenPasteData={() => setIsPasteModalOpen(true)}
+        onOpenOnboarding={() => setIsOnboardingOpen(true)}
       />
 
       <Toaster
@@ -291,6 +296,13 @@ const HomePage = () => {
         onClose={() => setIsPasteModalOpen(false)}
         redirectOnSuccess={false}
       />
+
+      {isOnboardingOpen && (
+        <OnboardingModal
+          onClose={() => setIsOnboardingOpen(false)}
+          onCompleted={() => fetchSummary()}
+        />
+      )}
 
       <Footer />
     </main>

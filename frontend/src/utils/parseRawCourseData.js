@@ -92,7 +92,7 @@ export function parseRawCourseData(rawText) {
 
     // Category lines (retain for Case 0 credit tracking & filtering)
     if (/OPEN ELECTIVE|PROFESSIONAL|ENGINEERING SCIENCES|HUMANITIES|BASIC SCIENCES|EMPLOYABILITY|OTHERS/i.test(line)) {
-      category = line.trim();
+      category = line.replace(/\s*-\s*$/, "").trim();
       continue;
     }
 
@@ -104,8 +104,8 @@ export function parseRawCourseData(rawText) {
       continue;
     }
 
-    // Section line
-    const sm = line.match(/^UG\s*-\s*\d+,\s*(T\d+-[\w-]+),\s*\w+\s*-\s*(.+)$/);
+    // Section line — supports both "UG - <n>, T1-A, DEPT - Staff" and "3P3-1, EEE - ROHINI G"
+    const sm = line.match(/^(?:UG\s*-\s*\d+,\s*)?([A-Z0-9]+-[\w-]+),\s*[\w()&]+\s*-\s*(.+)$/i);
     if (sm) {
       saveSection();
       section = sm[1];

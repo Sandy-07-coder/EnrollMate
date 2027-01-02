@@ -1,0 +1,11 @@
+# Dependencies & build
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+
+# Private student records — never commit!
+frontend/data/students.data.json/
+**/students.data.json/
+backend/data/private/
