@@ -3,7 +3,6 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import rateLimit from "express-rate-limit";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/auth.js";
 import onboardingRoutes from "./routes/onboarding.js";
@@ -13,6 +12,7 @@ import listsRoutes from "./routes/lists.js";
 import adminRoutes from "./routes/admin.js";
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = Number(process.env.PORT || 5000);
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
 
@@ -26,26 +26,12 @@ app.use(
 app.use(express.json({ limit: "256kb" }));
 app.use(cookieParser());
 
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 30,
-  standardHeaders: true,
-  legacyHeaders: false,
-});
-
-const lookupLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 15,
-  standardHeaders: true,
-  legacyHeaders: false,
-});
-
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "enrollmate-backend" });
 });
 
-app.use("/api/auth", authLimiter, authRoutes);
-app.use("/api/onboarding", lookupLimiter, onboardingRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/onboarding", onboardingRoutes);
 app.use("/api/credits", creditsRoutes);
 app.use("/api/courses", coursesRoutes);
 app.use("/api/lists", listsRoutes);

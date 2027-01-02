@@ -1,4 +1,5 @@
 import express from "express";
+import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import Student from "../models/Student.js";
 import User from "../models/User.js";
@@ -9,6 +10,17 @@ import { maskEmail, computeAcademicYear, sanitizeUser } from "../utils/mask.js";
 
 const router = express.Router();
 router.use(requireAuth);
+
+// Keyed per authenticated user so students on shared campus Wi-Fi don't block each other
+const onboardingLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  keyGenerator: (req) => String(req.user._id),
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many attempts. Please wait a few minutes." },
+});
+router.use(onboardingLimiter);
 
 const lookupSchema = z.object({
   register_number: z.string().min(6).max(20).transform((s) => s.trim().toUpperCase()),

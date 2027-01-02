@@ -1,4 +1,5 @@
 import express from "express";
+import { rateLimit } from "express-rate-limit";
 import { OAuth2Client } from "google-auth-library";
 import { z } from "zod";
 import User from "../models/User.js";
@@ -8,6 +9,15 @@ import { signSessionToken, setAuthCookie, clearAuthCookie } from "../utils/jwt.j
 import { sanitizeUser } from "../utils/mask.js";
 
 const router = express.Router();
+
+// High IP cap so shared campus Wi-Fi (single NAT IP) isn't blocked during sign-in spikes
+const googleLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 500,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many sign-in attempts. Please wait a few minutes." },
+});
 
 function isComingSoonActive() {
   return String(process.env.COMING_SOON || "").trim().toLowerCase() === "true";
@@ -26,7 +36,7 @@ const googleSchema = z.object({
   idToken: z.string().min(10, "Google token required"),
 });
 
-router.post("/google", validateBody(googleSchema), async (req, res, next) => {
+router.post("/google", googleLoginLimiter, validateBody(googleSchema), async (req, res, next) => {
   try {
     const clientId = (process.env.GOOGLE_CLIENT_ID || "").trim();
     if (!clientId || clientId.includes("your-google-client-id")) {

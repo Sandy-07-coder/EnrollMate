@@ -111,4 +111,3 @@ EnrollMate is a full-stack **MERN** web app for Saveetha Engineering College stu
 - **Never** print secret values from `.env`, commit `.env` files, print student PII from `students.data.json`, or put credentials in frontend bundles.
 - **Open items to keep in mind before large campus rollout:**
   - Align cyber security dept code (`"CSE(CS)"` in student JSONs vs `"CYB"` in `all-departments.json` vs `CYBER.json`).
-  - Shared campus Wi-Fi NAT: `authLimiter` (30/15m) and `lookupLimiter` (15/15m) in `backend/src/server.js` are IP-based; add `trust proxy` and per-user keying for `/onboarding`.
