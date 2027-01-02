@@ -6,14 +6,17 @@ import { showDuplicateToast } from "../utils/toasts/duplicate.toast";
 import { showSameSubjectToast } from "../utils/toasts/sameSubject.toast";
 import { showSuccessToast } from "../utils/toasts/success.toast";
 import hasConflict from "../utils/hasConflict";
-import { Search, X, SlidersHorizontal, Check, AlertCircle, Sun, Moon, RefreshCw, ArrowLeft } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Search, X, SlidersHorizontal, Check, AlertCircle, Sun, Moon, RefreshCw, ArrowLeft, Bookmark } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useThemeStore } from "../store/themeStore";
+import { useListStore } from "../store/listStore";
 
 const Header = ({
   openConflictModal,
   isFilterModalOpen,
   setIsFilterModalOpen,
+  onOpenLists,
+  onOpenPasteData,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -22,7 +25,7 @@ const Header = ({
   const inputRef = useRef(null);
   
   const { isDarkMode, toggleTheme } = useThemeStore();
-  const navigate = useNavigate();
+  const savedListsCount = useListStore((state) => state.savedLists.length);
 
   const {
     searchedCourses,
@@ -199,10 +202,26 @@ const Header = ({
             </button>
           )}
 
+          {/* Saved Lists */}
+          <button
+            type="button"
+            onClick={onOpenLists}
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] transition-all"
+            title="Saved lists"
+          >
+            <Bookmark size={14} />
+            <span className="hidden sm:inline">Lists</span>
+            {savedListsCount > 0 && (
+              <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--color-brand)] text-white text-[10px] font-bold inline-flex items-center justify-center tabular-nums">
+                {savedListsCount}
+              </span>
+            )}
+          </button>
+
           {/* Change Data */}
           <button
             type="button"
-            onClick={() => navigate('/', { state: { skipRedirect: true } })}
+            onClick={onOpenPasteData}
             className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-off)] transition-all"
             title="Change course data"
           >

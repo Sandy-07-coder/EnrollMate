@@ -289,6 +289,47 @@ export const useCourseStore = create(
                 return true;
             },
 
+            hydrateFromList: (courseNames, preferences, autoGenerate = false) => {
+                const { courses } = get();
+                const lockedSubjects = courseNames.map((courseName) => ({
+                    courseName,
+                    pinnedSectionId: null,
+                }));
+                const nextPrefs = {
+                    freeDays: [...(preferences?.freeDays || [])],
+                    freeTimes: [...(preferences?.freeTimes || [])],
+                    facultyBySubject: { ...(preferences?.facultyBySubject || {}) },
+                    strictMode: Boolean(preferences?.strictMode),
+                };
+
+                if (autoGenerate && lockedSubjects.length > 0) {
+                    const result = generateTimetables(courses, lockedSubjects, nextPrefs);
+                    set({
+                        lockedSubjects,
+                        preferences: nextPrefs,
+                        generatedOptions: result.options,
+                        generatorFeasibility: result.feasibility,
+                        generatorTruncated: result.truncated,
+                        activeOptionIndex: 0,
+                        mode: 'wizard',
+                        step: result.feasibility.possible && result.feasibility.exactPossible ? 3 : 2,
+                    });
+                    return result;
+                }
+
+                set({
+                    lockedSubjects,
+                    preferences: nextPrefs,
+                    generatedOptions: [],
+                    generatorFeasibility: null,
+                    generatorTruncated: false,
+                    activeOptionIndex: 0,
+                    mode: 'wizard',
+                    step: 2,
+                });
+                return null;
+            },
+
         }),
 
         {

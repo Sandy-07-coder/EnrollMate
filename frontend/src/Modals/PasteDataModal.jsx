@@ -4,12 +4,18 @@ import { useCourseStore } from "../store/courseStore";
 import { useNavigate } from "react-router-dom";
 import { ClipboardPaste, X, Upload, CheckCircle2, AlertCircle } from "lucide-react";
 
-const PasteDataModal = ({ isOpen, onClose }) => {
+const PasteDataModal = ({ isOpen, onClose, redirectOnSuccess = true }) => {
   const [rawText, setRawText] = useState("");
   const [status, setStatus] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const setCourses = useCourseStore((state) => state.setCourses);
   const navigate = useNavigate();
+
+  const handleClose = () => {
+    setRawText("");
+    setStatus(null);
+    onClose();
+  };
 
   const handleParse = () => {
     if (!rawText.trim()) {
@@ -28,7 +34,14 @@ const PasteDataModal = ({ isOpen, onClose }) => {
       }
       setCourses(courses);
       setStatus({ type: "success", message: `Loaded ${courses.length} course sections` });
-      setTimeout(() => { onClose(); navigate("/home", { replace: true }); }, 1000);
+      setTimeout(() => {
+        setRawText("");
+        setStatus(null);
+        onClose();
+        if (redirectOnSuccess) {
+          navigate("/home", { replace: true });
+        }
+      }, 600);
     } catch (err) {
       setStatus({ type: "error", message: `Parse error: ${err.message}` });
     }
@@ -38,7 +51,7 @@ const PasteDataModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={handleClose}>
       <div
         className="modal-content w-full max-w-2xl"
         onClick={(e) => e.stopPropagation()}
@@ -54,7 +67,7 @@ const PasteDataModal = ({ isOpen, onClose }) => {
               <p className="text-[11px] text-[var(--text-subtle)]">From your CAMU enrollment page</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-md hover:bg-[var(--bg-subtle)] transition-colors">
+          <button onClick={handleClose} className="p-1.5 rounded-md hover:bg-[var(--bg-subtle)] transition-colors">
             <X size={16} className="text-[var(--text-subtle)]" />
           </button>
         </div>
@@ -116,7 +129,7 @@ const PasteDataModal = ({ isOpen, onClose }) => {
 
         {/* Footer */}
         <div className="flex items-center justify-end gap-2 px-6 py-3 bg-[var(--bg-off)] border-t border-[rgba(34,42,53,0.06)] dark:border-white/10">
-          <button onClick={onClose} className="h-9 px-4 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-subtle)] transition-all">
+          <button onClick={handleClose} className="h-9 px-4 rounded-lg text-[13px] font-medium text-[var(--text-mid)] hover:text-[var(--text-charcoal)] hover:bg-[var(--bg-subtle)] transition-all">
             Cancel
           </button>
           <button
