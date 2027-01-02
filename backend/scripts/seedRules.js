@@ -5,7 +5,7 @@ import { connectDB } from "../src/config/db.js";
 import CurriculumRule from "../src/models/CurriculumRule.js";
 import { confirmPrompt, printListPreview } from "./confirmPrompt.js";
 
-const filePath = process.argv[2] || path.resolve("./data/curriculum_rules/CSE.json");
+const filePath = process.argv[2] || path.resolve("./data/curriculum_rules/all-departments.json");
 
 function diffRule(existing, next) {
   const changes = [];

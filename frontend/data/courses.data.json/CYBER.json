@@ -1,0 +1,2037 @@
+[
+    {
+        "id": 1,
+        "category": "HS",
+        "code_19": "19EN104",
+        "code_24": "SH1104",
+        "courseName": "Technical Writing",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 2,
+        "category": "HS",
+        "code_19": "19EN105",
+        "code_24": "SH1105",
+        "courseName": "Public Speaking",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 3,
+        "category": "HS",
+        "code_19": "19EN101",
+        "code_24": "SH1101",
+        "courseName": "Communicative English",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 4,
+        "category": "HS",
+        "code_19": "19MS154",
+        "code_24": "SH9154",
+        "courseName": "Basic Financial Accounting",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 5,
+        "category": "HS",
+        "code_19": "19MS156",
+        "code_24": "SH9156",
+        "courseName": "Human Resource Management and Team Building",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 6,
+        "category": "HS",
+        "code_19": "19MS155",
+        "code_24": "SH9155",
+        "courseName": "Stock Market and Company Operations",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 7,
+        "category": "HS",
+        "code_19": "22HS101",
+        "code_24": "SH7101",
+        "courseName": "Heritage of Tamils",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 8,
+        "category": "HS",
+        "code_19": "22HS102",
+        "code_24": "SH7102",
+        "courseName": "Tamils and Technology",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 9,
+        "category": "HS",
+        "code_19": "NA",
+        "code_24": "SH7801",
+        "courseName": "Human Values and Professional Ethics",
+        "credits": 2,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 10,
+        "category": "HS",
+        "code_19": "NA",
+        "code_24": "SH5624",
+        "courseName": "Japanese Language N5 Basic",
+        "credits": 2,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 11,
+        "category": "HS",
+        "code_19": "NA",
+        "code_24": "SH5625",
+        "courseName": "Japanese Language N5 Advanced",
+        "credits": 2,
+        "prerequisites": [
+            "SH5624"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 12,
+        "category": "HS",
+        "code_19": "NA",
+        "code_24": "SH5626",
+        "courseName": "German Language A1 Basic",
+        "credits": 2,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 13,
+        "category": "HS",
+        "code_19": "NA",
+        "code_24": "SH5627",
+        "courseName": "German Language A1 Advanced",
+        "credits": 2,
+        "prerequisites": [
+            "SH5626"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 14,
+        "category": "BS",
+        "code_19": "19MA222",
+        "code_24": "SH2222",
+        "courseName": "Probability and Queueing Models",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 15,
+        "category": "BS",
+        "code_19": "19MA212",
+        "code_24": "SH2212",
+        "courseName": "Algebra and Number Theory",
+        "credits": 4,
+        "prerequisites": [
+            "19MA201"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 16,
+        "category": "BS",
+        "code_19": "19MA220",
+        "code_24": "SH2220",
+        "courseName": "Mathematics for Artificial Intelligence",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 17,
+        "category": "BS",
+        "code_19": "19MA221",
+        "code_24": "SH2221",
+        "courseName": "Linear Algebra Laboratory",
+        "credits": 2,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 18,
+        "category": "BS",
+        "code_19": "19MA211",
+        "code_24": "SH2211",
+        "courseName": "Statistics and Numerical Methods",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 19,
+        "category": "BS",
+        "code_19": "19CY205",
+        "code_24": "SH4205",
+        "courseName": "Principles of Chemistry in Engineering",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 20,
+        "category": "BS",
+        "code_19": "NA",
+        "code_24": "SH4801",
+        "courseName": "Environmental Sciences and Sustainability",
+        "credits": 2,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 21,
+        "category": "BS",
+        "code_19": "NA",
+        "code_24": "SH3214",
+        "courseName": "Physics for Quantum Computing",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 22,
+        "category": "ES",
+        "code_19": "19AI301",
+        "code_24": "CS3301",
+        "courseName": "Python Programming",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 23,
+        "category": "ES",
+        "code_19": "19AI302",
+        "code_24": "CS3302",
+        "courseName": "Engineering Design and Modelling",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 24,
+        "category": "ES",
+        "code_19": "19AI303",
+        "code_24": "CS3303",
+        "courseName": "Engineering Mechanics and Product Development",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 25,
+        "category": "ES",
+        "code_19": "19AI306",
+        "code_24": "CS3306",
+        "courseName": "Object Oriented Programming using C++",
+        "credits": 3,
+        "prerequisites": [
+            "19AI304"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 26,
+        "category": "ES",
+        "code_19": "19AI307",
+        "code_24": "CS3307",
+        "courseName": "Object Oriented Programming using Java",
+        "credits": 3,
+        "prerequisites": [
+            "19AI304",
+            "CS3304"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 27,
+        "category": "ES",
+        "code_19": "19AI308",
+        "code_24": "CS3308",
+        "courseName": "Object Oriented Programming using C#",
+        "credits": 3,
+        "prerequisites": [
+            "19AI304"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 28,
+        "category": "ES",
+        "code_19": "19EE404",
+        "code_24": "EC2404",
+        "courseName": "Digital Electronics",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 29,
+        "category": "ES",
+        "code_19": "19EE305",
+        "code_24": "EC2305",
+        "courseName": "Basic Electrical, Electronics and Measurement Engineering",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 30,
+        "category": "ES",
+        "code_19": "19EE309",
+        "code_24": "EC2309",
+        "courseName": "Programming Microcontrollers",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 31,
+        "category": "ES",
+        "code_19": "19AI304",
+        "code_24": "CS3304",
+        "courseName": "Fundamentals of C Programming",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 32,
+        "category": "ES",
+        "code_19": "19AI305",
+        "code_24": "CS3305",
+        "courseName": "Advanced C Programming",
+        "credits": 3,
+        "prerequisites": [
+            "19AI304",
+            "CS3304"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 33,
+        "category": "PC",
+        "code_19": "19AI414",
+        "code_24": "CS3414",
+        "courseName": "Fundamentals of Web Application Development",
+        "credits": 5,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 34,
+        "category": "PC",
+        "code_19": "19CS405",
+        "code_24": "CS1405",
+        "courseName": "Operating System",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 35,
+        "category": "PC",
+        "code_19": "19CS406",
+        "code_24": "CS1406",
+        "courseName": "Computer Networks",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 36,
+        "category": "PC",
+        "code_19": "19CS404",
+        "code_24": "CS1404",
+        "courseName": "Database Management System and its Applications",
+        "credits": 4,
+        "prerequisites": [
+            "19AI301",
+            "19AI304",
+            "19CS301",
+            "19CS3"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 37,
+        "category": "PC",
+        "code_19": "19AI408",
+        "code_24": "CS3408",
+        "courseName": "Data Structures",
+        "credits": 3,
+        "prerequisites": [
+            "19AI301",
+            "19AI304",
+            "19AI307"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 38,
+        "category": "PC",
+        "code_19": "19AI404",
+        "code_24": "CS3404",
+        "courseName": "Analysis of Algorithms",
+        "credits": 3,
+        "prerequisites": [
+            "19AI301",
+            "19AI304",
+            "19AI307"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 39,
+        "category": "PC",
+        "code_19": "19CS407",
+        "code_24": "CS1407",
+        "courseName": "Theory of Computation",
+        "credits": 3,
+        "prerequisites": [
+            "19MA206"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 40,
+        "category": "PC",
+        "code_19": "19CS408",
+        "code_24": "CS1408",
+        "courseName": "Software Engineering",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 41,
+        "category": "PC",
+        "code_19": "19AI405",
+        "code_24": "CS3405",
+        "courseName": "Fundamentals of Artificial Intelligence",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301",
+            "19AI301",
+            "CS3301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 42,
+        "category": "PC",
+        "code_19": "19AI541",
+        "code_24": "CS3541",
+        "courseName": "Cloud Computing",
+        "credits": 4,
+        "prerequisites": [
+            "19CS406"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 43,
+        "category": "PC",
+        "code_19": "19CS415",
+        "code_24": "CS1415",
+        "courseName": "Cryptography",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 44,
+        "category": "PC",
+        "code_19": "19AI547",
+        "code_24": "CS3547",
+        "courseName": "Blockchain for Business",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 45,
+        "category": "PC",
+        "code_19": "19CS416",
+        "code_24": "CS1416",
+        "courseName": "Cloud Security",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 46,
+        "category": "PC",
+        "code_19": "19CS417",
+        "code_24": "CS1417",
+        "courseName": "Ethical Hacking Techniques",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 47,
+        "category": "PC",
+        "code_19": "19CS418",
+        "code_24": "CS1418",
+        "courseName": "Cyber Law and Compliance",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 48,
+        "category": "PC",
+        "code_19": "19CS419",
+        "code_24": "CS1419",
+        "courseName": "Digital Forensics and Digital Investigations",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 49,
+        "category": "PE",
+        "code_19": "19CS504",
+        "code_24": "CS1504",
+        "courseName": "Software Project Management",
+        "credits": 3,
+        "prerequisites": [
+            "19CS408"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 50,
+        "category": "PE",
+        "code_19": "19AI562",
+        "code_24": "CS3562",
+        "courseName": "Oracle Cloud Infrastructure and Operation",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 51,
+        "category": "PE",
+        "code_19": "19AI563",
+        "code_24": "CS3563",
+        "courseName": "Oracle Cloud Infrastructure AI Foundations",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 52,
+        "category": "PE",
+        "code_19": "19AI565",
+        "code_24": "CS3565",
+        "courseName": "Oracle Autonomous Database and Oracle Machine Learning Essentials",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 53,
+        "category": "PE",
+        "code_19": "19AI565",
+        "code_24": "CS3565",
+        "courseName": "Oracle Autonomous Database and Oracle Machine Learning Essentials",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 54,
+        "category": "PE",
+        "code_19": "19AI566",
+        "code_24": "CS3566",
+        "courseName": "Business Intelligence on Oracle Cloud",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 55,
+        "category": "PE",
+        "code_19": "19AI567",
+        "code_24": "CS3567",
+        "courseName": "Database Developer on Oracle Cloud (APEX)",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 56,
+        "category": "PE",
+        "code_19": "19AI568",
+        "code_24": "CS3568",
+        "courseName": "Application Development on Oracle Cloud",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 57,
+        "category": "PE",
+        "code_19": "19AI569",
+        "code_24": "CS3569",
+        "courseName": "Java 11 Development on Oracle Cloud",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 58,
+        "category": "PE",
+        "code_19": "19AI570",
+        "code_24": "CS3570",
+        "courseName": "Java 17 Development on Oracle Cloud",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 59,
+        "category": "PE",
+        "code_19": "19AI571",
+        "code_24": "CS3571",
+        "courseName": "SQL on Oracle Cloud",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 60,
+        "category": "PE",
+        "code_19": "19AI572",
+        "code_24": "CS3572",
+        "courseName": "PL_SQL on Oracle Cloud",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 61,
+        "category": "PE",
+        "code_19": "19AI573",
+        "code_24": "CS3573",
+        "courseName": "MySQL for Data Scientist",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 62,
+        "category": "PE",
+        "code_19": "19AI574",
+        "code_24": "CS3574",
+        "courseName": "Administer MySQL on Oracle Cloud",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 63,
+        "category": "PE",
+        "code_19": "19AI575",
+        "code_24": "CS3575",
+        "courseName": "Build MySQL Database for Applications on Oracle Cloud",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 64,
+        "category": "PE",
+        "code_19": "19AI509",
+        "code_24": "CS3509",
+        "courseName": "Concepts of Virtual And Augmented Reality",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 65,
+        "category": "PE",
+        "code_19": "19AI602",
+        "code_24": "CS3602",
+        "courseName": "CISCO Networking Certifications",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 66,
+        "category": "PE",
+        "code_19": "19AI603",
+        "code_24": "CS3603",
+        "courseName": "Pega Platform",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 67,
+        "category": "PE",
+        "code_19": "19AI604",
+        "code_24": "CS3604",
+        "courseName": "Rust Programming Language",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 68,
+        "category": "PE",
+        "code_19": "19CS580",
+        "code_24": "CS1580",
+        "courseName": "Enterprise Cyber Security and Threat Detection",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 69,
+        "category": "PE",
+        "code_19": "19CS589",
+        "code_24": "CS3589",
+        "courseName": "Enterprise Security and Cyber Threat Management",
+        "credits": 3,
+        "prerequisites": [
+            "19CS417",
+            "CS1417"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 70,
+        "category": "PE",
+        "code_19": "19CS581",
+        "code_24": "CS1581",
+        "courseName": "Network Infrastructure and Protocols",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 71,
+        "category": "PE",
+        "code_19": "19CS582",
+        "code_24": "CS1582",
+        "courseName": "Enterprise Networking and Network Security",
+        "credits": 3,
+        "prerequisites": [
+            "19CS581",
+            "CS1581"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 72,
+        "category": "PE",
+        "code_19": "19CS583",
+        "code_24": "CS1583",
+        "courseName": "Network Switching, Routing and Wireless Technologies",
+        "credits": 3,
+        "prerequisites": [
+            "19CS581",
+            "CS1581"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 73,
+        "category": "PE",
+        "code_19": "19CS566",
+        "code_24": "CS1566",
+        "courseName": "Software Project Management and Version Control",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 74,
+        "category": "PE",
+        "code_19": "19CS579",
+        "code_24": "CS1579",
+        "courseName": "Generative AI Application Development",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 75,
+        "category": "PE",
+        "code_19": "19CS568",
+        "code_24": "CS1568",
+        "courseName": "Fine Tuning Large Language Models",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 76,
+        "category": "PE",
+        "code_19": "19CS570",
+        "code_24": "CS1570",
+        "courseName": "Entrepreneurship and Small Business Development",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 77,
+        "category": "PE",
+        "code_19": "19CS571",
+        "code_24": "CS1571",
+        "courseName": "Software Development and Operations",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 78,
+        "category": "PE",
+        "code_19": "19CS572",
+        "code_24": "CS1572",
+        "courseName": "Serverless App Development",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 79,
+        "category": "PE",
+        "code_19": "19CS573",
+        "code_24": "CS1573",
+        "courseName": "Enterprise Cloud Architecture",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 80,
+        "category": "PE",
+        "code_19": "19CS575",
+        "code_24": "CS1575",
+        "courseName": "Low-Code App Development",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 81,
+        "category": "PE",
+        "code_19": "19CS577",
+        "code_24": "CS1577",
+        "courseName": "Cloud System Administration",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 82,
+        "category": "PE",
+        "code_19": "19AI545",
+        "code_24": "CS3545",
+        "courseName": "Modern Web Application Development",
+        "credits": 3,
+        "prerequisites": [
+            "19CS410",
+            "19AI401",
+            "19AI414"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 83,
+        "category": "PE",
+        "code_19": "19AI412",
+        "code_24": "CS3412",
+        "courseName": "Web Data Mining",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 84,
+        "category": "PE",
+        "code_19": "19CS529",
+        "code_24": "CS1529",
+        "courseName": "Quantum Computing",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301",
+            "19CS303"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 85,
+        "category": "PE",
+        "code_19": "19AI501",
+        "code_24": "CS3501",
+        "courseName": "Applications of Artificial Intelligence",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 86,
+        "category": "PE",
+        "code_19": "19AI506",
+        "code_24": "CS3506",
+        "courseName": "Speech Analysis and Processing",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 87,
+        "category": "PE",
+        "code_19": "19AI516",
+        "code_24": "CS3516",
+        "courseName": "Big Data Mining and Analysis",
+        "credits": 3,
+        "prerequisites": [
+            "19AI408",
+            "19CS410",
+            "19IT405",
+            "19AI401"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 88,
+        "category": "PE",
+        "code_19": "19AI517",
+        "code_24": "CS3517",
+        "courseName": "Business Analytics",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 89,
+        "category": "PE",
+        "code_19": "19AM503",
+        "code_24": "CS4503",
+        "courseName": "Data Modeling",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 90,
+        "category": "PE",
+        "code_19": "19AM508",
+        "code_24": "CS4508",
+        "courseName": "Introduction to IoT",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 91,
+        "category": "PE",
+        "code_19": "19EC508",
+        "code_24": "NA",
+        "courseName": "Ad hoc and Wireless Sensor Networks",
+        "credits": 3,
+        "prerequisites": [
+            "19EC412"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 92,
+        "category": "PE",
+        "code_19": "19AI528",
+        "code_24": "CS3528",
+        "courseName": "Advanced Graph Theory and Applications",
+        "credits": 3,
+        "prerequisites": [
+            "19CS402"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 93,
+        "category": "PE",
+        "code_19": "19AI518",
+        "code_24": "CS3518",
+        "courseName": "Cognitive Systems",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 94,
+        "category": "PE",
+        "code_19": "19AI406",
+        "code_24": "CS3406",
+        "courseName": "Digital Image Processing Techniques",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 95,
+        "category": "PE",
+        "code_19": "19AI407",
+        "code_24": "CS3407",
+        "courseName": "Parallel Computing Architecture",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 96,
+        "category": "PE",
+        "code_19": "19CS574",
+        "code_24": "CS1574",
+        "courseName": "Advanced Class Design and Object-Oriented Techniques",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 97,
+        "category": "PE",
+        "code_19": "19CS420",
+        "code_24": "CS1420",
+        "courseName": "Prototyping of IoT Systems",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 98,
+        "category": "PE",
+        "code_19": "19CS421",
+        "code_24": "CS1421",
+        "courseName": "Edge Computing",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 99,
+        "category": "PE",
+        "code_19": "19AI519",
+        "code_24": "CS3519",
+        "courseName": "Distributed Database",
+        "credits": 3,
+        "prerequisites": [
+            "19CS404"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 100,
+        "category": "PE",
+        "code_19": "19AI524",
+        "code_24": "CS3524",
+        "courseName": "Multimedia Database",
+        "credits": 3,
+        "prerequisites": [
+            "19CS410",
+            "19AI401",
+            "19AI414",
+            "19IT404"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 101,
+        "category": "PE",
+        "code_19": "19CS569",
+        "code_24": "CS1569",
+        "courseName": "Applied Data Science",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 102,
+        "category": "PE",
+        "code_19": "19AI410",
+        "code_24": "CS3410",
+        "courseName": "Introduction to Machine Learning",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 103,
+        "category": "PE",
+        "code_19": "19AI411",
+        "code_24": "CS3411",
+        "courseName": "Neural Networks",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 104,
+        "category": "PE",
+        "code_19": "19AI413",
+        "code_24": "CS3413",
+        "courseName": "Deep Learning and its Applications",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 105,
+        "category": "PE",
+        "code_19": "19AI533",
+        "code_24": "CS3533",
+        "courseName": "Introduction to Robotics",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 106,
+        "category": "PE",
+        "code_19": "19AI534",
+        "code_24": "CS3534",
+        "courseName": "Kinematics and Dynamics of Robots",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 107,
+        "category": "PE",
+        "code_19": "19AI535",
+        "code_24": "CS3535",
+        "courseName": "Robotic Sensors",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 108,
+        "category": "PE",
+        "code_19": "19AI530",
+        "code_24": "CS3530",
+        "courseName": "Control of Robotic Systems",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 109,
+        "category": "PE",
+        "code_19": "19AI509",
+        "code_24": "CS3509",
+        "courseName": "Concepts of Virtual And Augmented Reality",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 110,
+        "category": "PE",
+        "code_19": "19AI510",
+        "code_24": "CS3510",
+        "courseName": "Mobile VR And AI In Unity",
+        "credits": 3,
+        "prerequisites": [
+            "19AI410",
+            "19CS302",
+            "19IT404"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 111,
+        "category": "PE",
+        "code_19": "19AI537",
+        "code_24": "CS3537",
+        "courseName": "Computer Graphics for Virtual Reality",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 112,
+        "category": "PE",
+        "code_19": "19AM514",
+        "code_24": "CS4514",
+        "courseName": "Motion Planning Techniques",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 113,
+        "category": "PE",
+        "code_19": "19AI548",
+        "code_24": "CS3548",
+        "courseName": "Robot Programming",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 114,
+        "category": "PE",
+        "code_19": "19AI549",
+        "code_24": "CS3549",
+        "courseName": "Drone Assembly and Applications",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 115,
+        "category": "PE",
+        "code_19": "19AI539",
+        "code_24": "CS3539",
+        "courseName": "Mobile User Interface Development",
+        "credits": 3,
+        "prerequisites": [
+            "19CS401"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 116,
+        "category": "PE",
+        "code_19": "19AI546",
+        "code_24": "CS3546",
+        "courseName": "Web Server Programming",
+        "credits": 3,
+        "prerequisites": [
+            "19CS401"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 117,
+        "category": "PE",
+        "code_19": "19AI552",
+        "code_24": "CS3552",
+        "courseName": "Web Application User Interface Development",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 118,
+        "category": "PE",
+        "code_19": "19AM509",
+        "code_24": "CS4509",
+        "courseName": "Industrial Internet of Things",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 119,
+        "category": "PE",
+        "code_19": "19CS542",
+        "code_24": "CS1542",
+        "courseName": "Embedded Board Design",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 120,
+        "category": "PE",
+        "code_19": "19CS543",
+        "code_24": "CS1543",
+        "courseName": "Embedded Board Manufacturing",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 121,
+        "category": "PE",
+        "code_19": "19CS545",
+        "code_24": "CS1545",
+        "courseName": "Open Source Operating System",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 122,
+        "category": "PE",
+        "code_19": "19CS546",
+        "code_24": "CS1546",
+        "courseName": "Kernel Programming",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 123,
+        "category": "PE",
+        "code_19": "19AI538",
+        "code_24": "CS3538",
+        "courseName": "Mathematical Modelling and Computer Aided Engineering",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 124,
+        "category": "PE",
+        "code_19": "19AI542",
+        "code_24": "CS3542",
+        "courseName": "Agile Software Development",
+        "credits": 4,
+        "prerequisites": [
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 125,
+        "category": "PE",
+        "code_19": "19AI544",
+        "code_24": "CS3544",
+        "courseName": "Virtualization and Containerization",
+        "credits": 3,
+        "prerequisites": [
+            "19CS405",
+            "19CS406"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 126,
+        "category": "PE",
+        "code_19": "19AI529",
+        "code_24": "CS3529",
+        "courseName": "Advanced Data Structures",
+        "credits": 3,
+        "prerequisites": [
+            "19CS401"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 127,
+        "category": "PE",
+        "code_19": "19CS523",
+        "code_24": "CS1523",
+        "courseName": "Information Retrieval",
+        "credits": 3,
+        "prerequisites": [
+            "19CS501",
+            "19CS413"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 128,
+        "category": "PE",
+        "code_19": "19AI512",
+        "code_24": "CS3512",
+        "courseName": "NoSQL Database Design",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 129,
+        "category": "PE",
+        "code_19": "19AI520",
+        "code_24": "CS3520",
+        "courseName": "Data Mining and Warehousing",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 130,
+        "category": "PE",
+        "code_19": "19AI523",
+        "code_24": "CS3523",
+        "courseName": "Mobile Database",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 131,
+        "category": "PE",
+        "code_19": "19CS565",
+        "code_24": "CS1565",
+        "courseName": "Robotic Process Automation",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 132,
+        "category": "PE",
+        "code_19": "19CS534",
+        "code_24": "CS1534",
+        "courseName": "Prevention Methodology for Cybersecurity",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 133,
+        "category": "PE",
+        "code_19": "19AI503",
+        "code_24": "CS3503",
+        "courseName": "Computer Vision",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 134,
+        "category": "PE",
+        "code_19": "19AI514",
+        "code_24": "CS3514",
+        "courseName": "Self Driving Car",
+        "credits": 4,
+        "prerequisites": [
+            "19CS301",
+            "19AI410",
+            "19AI414"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 135,
+        "category": "PE",
+        "code_19": "19AI522",
+        "code_24": "CS3522",
+        "courseName": "Knowledge Engineering",
+        "credits": 3,
+        "prerequisites": [
+            "19CS410",
+            "19AI401",
+            "19AI414"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 136,
+        "category": "PE",
+        "code_19": "19AI502",
+        "code_24": "CS3502",
+        "courseName": "Applied Natural Language Processing",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 137,
+        "category": "PE",
+        "code_19": "19AI521",
+        "code_24": "CS3521",
+        "courseName": "Expert Systems",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 138,
+        "category": "PE",
+        "code_19": "19AI505",
+        "code_24": "CS3505",
+        "courseName": "Reinforcement Learning",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 139,
+        "category": "PE",
+        "code_19": "19AM501",
+        "code_24": "CS4501",
+        "courseName": "Machine Learning for Bioinformatics",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 140,
+        "category": "PE",
+        "code_19": "19AM505",
+        "code_24": "CS4505",
+        "courseName": "Statistical Learning Theory",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 141,
+        "category": "PE",
+        "code_19": "19AI550",
+        "code_24": "CS3550",
+        "courseName": "Artificial Intelligence for Games",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 142,
+        "category": "PE",
+        "code_19": "19AI551",
+        "code_24": "CS3551",
+        "courseName": "Drone Design and Control",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 143,
+        "category": "PE",
+        "code_19": "19AI540",
+        "code_24": "CS3540",
+        "courseName": "Programming Mobile Devices",
+        "credits": 3,
+        "prerequisites": [
+            "19CS401"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 144,
+        "category": "PE",
+        "code_19": "19AI553",
+        "code_24": "CS3553",
+        "courseName": "Advanced Java Web Applications",
+        "credits": 3,
+        "prerequisites": [
+            "19AI307"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 145,
+        "category": "PE",
+        "code_19": "19AI403",
+        "code_24": "CS3403",
+        "courseName": "Introduction to Data Science",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 146,
+        "category": "PE",
+        "code_19": "19AI511",
+        "code_24": "CS3511",
+        "courseName": "Scientific and Engineering Data Visualization",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 147,
+        "category": "PE",
+        "code_19": "19AI508",
+        "code_24": "CS3508",
+        "courseName": "Soft Computing Techniques",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 148,
+        "category": "PE",
+        "code_19": "19AI515",
+        "code_24": "CS3515",
+        "courseName": "Smart Manufacturing Technology",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 149,
+        "category": "PE",
+        "code_19": "19AI525",
+        "code_24": "CS3525",
+        "courseName": "Video Processing",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 150,
+        "category": "PE",
+        "code_19": "19CS578",
+        "code_24": "CS1578",
+        "courseName": "Machine Learning Operations",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 151,
+        "category": "PE",
+        "code_19": "19CS547",
+        "code_24": "CS1547",
+        "courseName": "Fundamentals of Cryptocurrency",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 152,
+        "category": "PE",
+        "code_19": "19CS305",
+        "code_24": "CS1305",
+        "courseName": "Computer Architecture",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 153,
+        "category": "PE",
+        "code_19": "19CS533",
+        "code_24": "CS1533",
+        "courseName": "Information Security Intelligence and Analytics using Big Data",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 154,
+        "category": "PE",
+        "code_19": "19CS535",
+        "code_24": "CS1535",
+        "courseName": "Trusted Network Systems",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 155,
+        "category": "PE",
+        "code_19": "19AI526",
+        "code_24": "CS3526",
+        "courseName": "Information Security and Access Control",
+        "credits": 3,
+        "prerequisites": [
+            "19AI527"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 156,
+        "category": "PE",
+        "code_19": "19CS536",
+        "code_24": "CS1536",
+        "courseName": "Firewalls and Intrusion Detection System",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 157,
+        "category": "PE",
+        "code_19": "19AI527",
+        "code_24": "CS3527",
+        "courseName": "Security Assessment and Risk Analysis",
+        "credits": 4,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 158,
+        "category": "PE",
+        "code_19": "19AI536",
+        "code_24": "CS3536",
+        "courseName": "Steganography and Digital Watermarking",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 159,
+        "category": "PE",
+        "code_19": "19CS537",
+        "code_24": "CS1537",
+        "courseName": "Secure Software Engineering",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 160,
+        "category": "PE",
+        "code_19": "19CS538",
+        "code_24": "CS1538",
+        "courseName": "System Security",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 161,
+        "category": "PE",
+        "code_19": "19CS539",
+        "code_24": "CS1539",
+        "courseName": "Hardware Security",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 162,
+        "category": "PE",
+        "code_19": "19AI409",
+        "code_24": "CS3409",
+        "courseName": "Applied Artificial Intelligence",
+        "credits": 3,
+        "prerequisites": [
+            "19AI405",
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 163,
+        "category": "PE",
+        "code_19": "19AI507",
+        "code_24": "CS3507",
+        "courseName": "Special Topics in Artificial Intelligence",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 164,
+        "category": "PE",
+        "code_19": "19AM502",
+        "code_24": "CS4502",
+        "courseName": "Genetic Algorithms",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 165,
+        "category": "PE",
+        "code_19": "19AI513",
+        "code_24": "CS3513",
+        "courseName": "Game Programming",
+        "credits": 4,
+        "prerequisites": [
+            "19CS401"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 166,
+        "category": "PE",
+        "code_19": "19CS422",
+        "code_24": "CS1422",
+        "courseName": "Security for IoT Systems",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 167,
+        "category": "PE",
+        "code_19": "19CS540",
+        "code_24": "CS1540",
+        "courseName": "Fog Computing",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 168,
+        "category": "PE",
+        "code_19": "19AM506",
+        "code_24": "CS4506",
+        "courseName": "Sensors and Actuators for IoT",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 169,
+        "category": "PE",
+        "code_19": "19CS544",
+        "code_24": "CS1544",
+        "courseName": "Realtime Operating System",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 170,
+        "category": "PE",
+        "code_19": "19AI543",
+        "code_24": "CS3543",
+        "courseName": "Software Testing",
+        "credits": 3,
+        "prerequisites": [
+            "19CS301"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 171,
+        "category": "OE",
+        "code_19": "19XXXXX",
+        "code_24": "XXXXXX",
+        "courseName": "Open Electives",
+        "credits": 0,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 172,
+        "category": "OE",
+        "code_19": "19XXXXX",
+        "code_24": "XXXXXX",
+        "courseName": "Online Courses",
+        "credits": 0,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 173,
+        "category": "EEC",
+        "code_19": "19AI701",
+        "code_24": "CS3701",
+        "courseName": "Mini Project",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 174,
+        "category": "EEC",
+        "code_19": "19AI702",
+        "code_24": "CS3702",
+        "courseName": "Project Work I",
+        "credits": 3,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 175,
+        "category": "EEC",
+        "code_19": "19AI703",
+        "code_24": "CS3703",
+        "courseName": "Project Work II",
+        "credits": 6,
+        "prerequisites": [
+            "19AI702"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 176,
+        "category": "EEC",
+        "code_19": "NA",
+        "code_24": "SH6802",
+        "courseName": "Start Up",
+        "credits": 8,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 177,
+        "category": "EEC",
+        "code_19": "19EY708",
+        "code_24": "SH6708",
+        "courseName": "Career Development Skills",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 178,
+        "category": "EEC",
+        "code_19": "19EY709",
+        "code_24": "SH6709",
+        "courseName": "Reasoning Ability",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 179,
+        "category": "EEC",
+        "code_19": "19EY710",
+        "code_24": "SH6710",
+        "courseName": "Quantitative Ability I",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 180,
+        "category": "EEC",
+        "code_19": "19EY711",
+        "code_24": "SH6711",
+        "courseName": "Quantitative Ability II",
+        "credits": 1,
+        "prerequisites": [
+            "SH6710",
+            "19EY710"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 181,
+        "category": "EEC",
+        "code_19": "19EY712",
+        "code_24": "SH6712",
+        "courseName": "Employment Enrichment Skills",
+        "credits": 1,
+        "prerequisites": [
+            "19EY702",
+            "19EY709",
+            "SH6709"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 182,
+        "category": "EEC",
+        "code_19": "19EY706",
+        "code_24": "NA",
+        "courseName": "Company Specific Assessments For Employability",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 183,
+        "category": "EEC",
+        "code_19": "19EY713",
+        "code_24": "SH6713",
+        "courseName": "Placement Readiness Assessment",
+        "credits": 1,
+        "prerequisites": [
+            "19EY704",
+            "19EY711",
+            "SH6711"
+        ],
+        "shortName": ""
+    },
+    {
+        "id": 184,
+        "category": "EEC",
+        "code_19": "19EY707",
+        "code_24": "SH6707",
+        "courseName": "Paper Publication",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 185,
+        "category": "MC",
+        "code_19": "NA",
+        "code_24": "SH8801",
+        "courseName": "Constitutionalism and Artificial Intelligence Policies in India",
+        "credits": 1,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 186,
+        "category": "MC",
+        "code_19": "NA",
+        "code_24": "SH8802",
+        "courseName": "Internship",
+        "credits": 2,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 187,
+        "category": "MC",
+        "code_19": "NA",
+        "code_24": "SH8803",
+        "courseName": "Entrepreneurship",
+        "credits": 2,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 188,
+        "category": "MC",
+        "code_19": "19MC807",
+        "code_24": "SH6803",
+        "courseName": "National Service Scheme",
+        "credits": 0,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 189,
+        "category": "MC",
+        "code_19": "19MC808",
+        "code_24": "SH8807",
+        "courseName": "National Sports Organization",
+        "credits": 0,
+        "prerequisites": [],
+        "shortName": ""
+    },
+    {
+        "id": 190,
+        "category": "MC",
+        "code_19": "19MC809",
+        "code_24": "SH8808",
+        "courseName": "Youth Red Cross",
+        "credits": 0,
+        "prerequisites": [],
+        "shortName": ""
+    }
+]
